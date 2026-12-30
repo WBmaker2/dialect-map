@@ -99,4 +99,4 @@
 - **E2E 명세**: `tests/e2e/dialect-map.spec.ts` 19개, `npx playwright test --list`로 나열 확인. 환경 규칙상 Playwright 실행 대신 ego-browser로 점검했습니다.
 - **ego-browser 점검**: 비교 퀴즈, 도전 모드·힌트, 다시 볼 말, 짝짓기, 발표 모드(키보드·피드백 포커스), 제작 마법사(오류 문구·출처 추가/삭제·65KB/4초 음원 거부·2초 mp3 붙이기·저장·새로고침 유지·data URL 재생), 백업·복원, 모둠 활동지 2쪽(미리보기 넘침 없음·PDF 2페이지), 지도 자세히 보기·확대, 320px 12개 화면 가로 넘침 없음, 다크 테마, 오프라인, 서비스 워커 자동 업데이트 안내·새로고침을 확인했습니다.
 - **이번 계획에 넣지 않아 하지 않은 것**: 앞선 제안 가운데 교사 팩 수정·병합 UI, 별도 듣고 맞히기 모드, 시·도 세부 팩 스키마, 학교 오프라인 배포 키트, 배포 CI의 Playwright E2E·axe 실행은 이번 범위에 넣지 않았습니다. 세대 비교 카드와 영어 UI, 실제 120개 검수 데이터는 사람 검수·인터뷰·번역 검수가 먼저 필요합니다.
-- **배포**: `main` 푸시 후 GitHub Actions의 build·deploy·smoke 결과와 실제 주소 확인 내용을 `docs/UPDATELOG.md`·`README.md`에 덧붙입니다.
+- **배포**: `main` 푸시(`77ee181`) 후 GitHub Actions의 build·deploy·smoke 작업이 모두 통과했고, 실제 주소 https://wbmaker2.github.io/dialect-map/ 에서 새 자산·새 기능 타일·업데이트 내역·비교·지도 자세히 보기·발표 모드·서비스 워커 등록을 ego-browser로 확인했습니다. 이전 서비스 워커 캐시가 남은 기기는 탭을 모두 닫았다 다시 열면 새 버전을 받습니다. 자세한 내용은 `docs/UPDATELOG.md`에 기록했습니다.

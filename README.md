@@ -85,7 +85,7 @@ npm run check                         # validate + test + build
   - 오프라인 새로고침 뒤 텍스트 기능과 외부 요청 0건
   - 기존 지도: 홈·지도 퀴즈·해설 미니 지도·모바일에서 6권역 이름·패턴·정답/오답 표시 겹침 없음
 - `tests/e2e/dialect-map.spec.ts`에 Playwright E2E 명세 **19개**를 작성해 두었고 `npx playwright test --list`로 나열되는 것을 확인했습니다. 이 환경에서는 브라우저 자동화에 ego-browser를 쓰는 규칙 때문에 Playwright 실행은 하지 않았습니다. `npx playwright install chromium` 후 `npm run test:e2e`로 실행할 수 있습니다.
-- **배포**: `main` 푸시 시 `.github/workflows/deploy.yml`이 `npm ci` → `npm run check` → Pages 배포 → 스모크 테스트를 실행합니다. 배포 주소는 https://wbmaker2.github.io/dialect-map/ 입니다.
+- **배포**: `main` 푸시(`77ee181`) 시 `.github/workflows/deploy.yml`이 `npm ci` → `npm run check` → Pages 배포 → 스모크 테스트를 실행했고 build·deploy·smoke 모두 통과했습니다. 배포 주소는 https://wbmaker2.github.io/dialect-map/ 입니다. 실제 주소에서 새 자산(`index--lmvA89U.js`, `style-H9ck4kD6.css`), 새 기능 타일 9개, 업데이트 내역 새 항목, 비교 카드 8묶음, 지도 자세히 보기, 발표 모드, 서비스 워커 등록을 ego-browser로 확인했습니다. 이전 버전 서비스 워커가 남아 있는 기기는 탭을 모두 닫았다가 다시 열면 새 버전을 받습니다(이후 업데이트부터는 ‘새 버전이 준비됐어요’ 안내로 적용).
 
 ## 구조
 
