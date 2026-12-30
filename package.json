@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "build:map": "node scripts/build-map.mjs",
     "validate:dialect": "node scripts/validate-dialect.mjs",
     "validate:dialect:production": "node scripts/validate-dialect.mjs --production",
     "test": "vitest run",
@@ -18,7 +19,11 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "d3-geo": "^3.1.2",
     "jsdom": "^31.3.0",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

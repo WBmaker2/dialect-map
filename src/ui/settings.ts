@@ -1,7 +1,8 @@
 import type { AppStore } from "../app/store";
 import type { Settings } from "../domain/types";
 import { MAP_NOTICE } from "../domain/regions";
-import { h, iconSpan } from "./dom";
+import { SK_MAP } from "../data/sk-map";
+import { h, icon, iconSpan } from "./dom";
 import { dialogHeader, nextDialogId, openConfirmDialog, showDialog, showToast } from "./overlay";
 import { sourceItems } from "./entry-card";
 
@@ -263,8 +264,29 @@ export function openAboutDialog(store: AppStore): void {
         h(
           "section",
           { class: "about-section" },
-          h("h3", {}, "지도 안내"),
+          h("h3", {}, "지도와 지도 데이터"),
           h("p", {}, MAP_NOTICE),
+          h(
+            "p",
+            {},
+            `지도 모양은 Natural Earth의 1:10m Admin 1 – States, Provinces(퍼블릭 도메인, ${SK_MAP.source.retrievedAt} 확인)를 바탕으로 대한민국 17개 행정구역을 6개 권역으로 묶어 단순화했어요. 멀리 떨어지거나 작은 일부 섬은 생략했어요.`,
+          ),
+          h(
+            "p",
+            {},
+            h(
+              "a",
+              {
+                class: "source-link",
+                href: SK_MAP.source.url,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                "aria-label": "Natural Earth 지도 데이터 자료 보기(새 창)",
+              },
+              "Natural Earth 지도 데이터",
+              icon("external", "icon-xs"),
+            ),
+          ),
         ),
         h(
           "section",

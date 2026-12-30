@@ -1677,11 +1677,11 @@ html[data-theme="dark"] .btn-audio {
 }
 
 .map-shell--quiz .dialect-map {
-  max-width: 620px;
+  max-width: 490px;
 }
 
 .map-shell--explain .dialect-map {
-  max-width: 350px;
+  max-width: 290px;
 }
 
 .map-sea {
@@ -1777,17 +1777,22 @@ html[data-theme="dark"] .btn-audio {
 .map-label {
   fill: #15241b;
   font-family: var(--font-sans);
-  font-size: 22px;
+  font-size: 29px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   pointer-events: none;
   paint-order: stroke;
-  stroke: rgba(255, 250, 240, 0.62);
-  stroke-width: 3px;
+  stroke: rgba(255, 250, 240, 0.72);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .dialect-map--explain .map-label {
-  font-size: 24px;
+  font-size: 35px;
+}
+
+.dialect-map--explain .map-label--jeju {
+  font-size: 30px;
 }
 
 .map-region[role="button"]:hover .region-base {
@@ -4381,7 +4386,7 @@ button.piece-card:hover {
   }
 
   .explanation-region-panel {
-    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
   }
 }
 
@@ -4460,6 +4465,20 @@ button.piece-card:hover {
   }
 }
 
+@media (max-width: 680px) {
+  .dialect-map--explain .map-label {
+    font-size: 42px;
+  }
+
+  .dialect-map--explain .map-label--capital {
+    font-size: 39px;
+  }
+
+  .dialect-map--explain .map-label--jeju {
+    font-size: 32px;
+  }
+}
+
 @media (max-width: 600px) {
   .page {
     padding-top: 1.35rem;
@@ -4522,7 +4541,7 @@ button.piece-card:hover {
   }
 
   .explanation-region-panel__map {
-    width: min(100%, 250px);
+    width: min(100%, 290px);
   }
 
   .entry-facts {
@@ -4601,6 +4620,18 @@ button.piece-card:hover {
 }
 
 @media (max-width: 480px) {
+  .map-label {
+    font-size: 33px;
+  }
+
+  .map-label--capital {
+    font-size: 31px;
+  }
+
+  .map-label--jeju {
+    font-size: 28px;
+  }
+
   .region-buttons {
     grid-template-columns: 1fr;
   }
