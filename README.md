@@ -66,7 +66,7 @@ npm run check                         # validate + test + build
   - 서비스 워커 새 버전 갱신: 열린 탭이 있으면 새 버전이 기다리고, 탭을 닫고 다시 열면 새 버전이 활성화되며 이전 캐시를 한 번 더 남겨 옛 화면이 깨지지 않음
   - 320px 폭 전 화면 가로 넘침 없음, 다크 테마, 인쇄 미디어 15쪽 × 4장·내용 넘침 0건, A4 PDF 16쪽(교사 팩 1개 포함) 생성 확인
 - `tests/e2e/dialect-map.spec.ts`에 Playwright E2E 명세를 작성해 두었습니다. 이 환경에서는 브라우저 자동화에 ego-browser를 쓰는 규칙 때문에 Playwright 실행은 하지 않았습니다. `npx playwright install chromium` 후 `npm run test:e2e`로 실행할 수 있습니다.
-- GitHub Actions 배포: `.github/workflows/deploy.yml`이 `npm ci` → `npm run check` → Pages 업로드·배포 → 배포 주소 스모크 테스트(홈·CSP·서비스 워커·매니페스트·예시 JSON·JS 자산)를 실행합니다. 배포 주소는 https://wbmaker2.github.io/dialect-map/ 이며, 배포 후 실제 주소에서 홈·퀴즈·오프라인 동작을 ego-browser로 확인했습니다.
+- GitHub Actions 배포: `.github/workflows/deploy.yml`이 `npm ci` → `npm run check` → Pages 업로드·배포 → 배포 주소 스모크 테스트(홈·CSP·서비스 워커·매니페스트·예시 JSON·JS 자산)를 실행합니다. 첫 배포 실행에서 build·deploy·smoke 작업이 모두 통과했습니다. 배포 주소는 https://wbmaker2.github.io/dialect-map/ 이며, 배포 후 실제 주소에서 홈·단일 퀴즈·해설·업데이트 내역·오프라인 사전 검색을 ego-browser로 확인했습니다.
 
 ## 구조
 
