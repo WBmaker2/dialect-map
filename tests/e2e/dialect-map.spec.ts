@@ -399,8 +399,8 @@ test.describe("방언 지도 — 말의 고향 찾기", () => {
   test("키보드만으로 지도 선택과 5문제 퀴즈를 끝낼 수 있다", async ({ page }) => {
     await page.goto("/#/quiz?mode=map&region=jeju");
     await expect(page.locator(".quiz-setup")).toBeVisible();
-    // 라디오 그룹 → 권역 선택 → 시작 버튼 순서로 이동한다.
-    for (let i = 0; i < 3; i += 1) await page.keyboard.press("Tab");
+    // 라디오 그룹 → 권역 선택 → 도전 모드 체크 → 시작 버튼 순서로 이동한다.
+    for (let i = 0; i < 4; i += 1) await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "5문제 시작" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator(".quiz-page")).toBeVisible();
@@ -454,5 +454,142 @@ test.describe("방언 지도 — 말의 고향 찾기", () => {
     await page.getByRole("button", { name: "설정 열기" }).click();
     await expect(page.locator("dialog.dialog--settings[open]")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test("같은 뜻 비교: 8개 카드 묶음과 4문제 비교 퀴즈를 제공한다", async ({ page }) => {
+    await page.goto("/#/compare");
+    await expect(page.locator(".compare-page")).toBeVisible();
+    await expect(page.locator(".compare-group")).toHaveCount(8);
+    await expect(page.locator(".compare-page .sample-note-line")).toContainText("예시 데이터");
+    await page.getByRole("button", { name: "비교 퀴즈 시작" }).click();
+    await expect(page.locator(".compare-quiz .compare-choice")).toHaveCount(4);
+    await page.locator(".compare-choice").filter({ hasText: "그래이" }).click();
+    await page.locator(".compare-choice").filter({ hasText: "그려" }).click();
+    await expect(page.locator(".compare-quiz__hint")).toContainText("두 개를 골랐어요");
+    await page.locator(".compare-quiz__footer .btn-primary").click();
+    await expect(page.locator(".compare-feedback__title")).toHaveText("정답이에요");
+    await page.locator(".compare-quiz__footer .btn-primary").click();
+    await expect(page.locator(".compare-quiz__top .quiz-count")).toHaveText("2 / 4");
+  });
+
+  test("힌트 없이 도전하기와 다시 볼 말 자동 모음", async ({ page }) => {
+    await page.goto("/#/quiz?mode=map&region=jeju");
+    await expect(page.locator(".quiz-setup")).toBeVisible();
+    await page.locator("#quiz-challenge").check();
+    await page.getByRole("button", { name: "5문제 시작" }).click();
+    await expect(page.locator(".quiz-page")).toBeVisible();
+    await expect(page.locator(".hint-toggle")).toBeVisible();
+    await expect(page.locator("#question-hint-0")).toBeHidden();
+    await page.locator(".hint-toggle").click();
+    await expect(page.locator("#question-hint-0")).toBeVisible();
+    await expect(page.locator(".hint-toggle")).toHaveAttribute("aria-expanded", "true");
+
+    const current = await session(page);
+    const question = current.questions[0]!;
+    const wrongRegion = ["capital", "gangwon", "chungcheong", "jeolla", "gyeongsang", "jeju"].find(
+      (region) => !question.correctIds.includes(region),
+    )!;
+    await page.locator(`.region-btn--${wrongRegion}`).click();
+    await expect(page.locator(".explanation-card")).toBeVisible();
+    const review = await page.evaluate(() => JSON.parse(localStorage.getItem("dialect-map:v1:review") ?? "[]"));
+    expect(review).toContain(question.entryId);
+
+    await page.goto("/#/review");
+    await expect(page.locator(".review-page")).toBeVisible();
+    await expect(page.locator(".review-card")).toHaveCount(1);
+    await page.locator(".review-card .btn-secondary").click();
+    await expect(page.locator(".review-empty")).toBeVisible();
+  });
+
+  test("짝짓기 퍼즐: 카드 24장을 뒤집어 짝을 맞히고 횟수만 보여 준다", async ({ page }) => {
+    await page.goto("/#/match");
+    await expect(page.locator(".match-page")).toBeVisible();
+    await expect(page.locator(".match-card")).toHaveCount(24);
+    const dialect = page.locator('.match-card[data-kind="dialect"]').first();
+    const cardId = await dialect.getAttribute("data-card-id");
+    const pairId = cardId!.slice(0, -"-dialect".length);
+    await dialect.click();
+    await page.locator(`.match-card[data-card-id="${pairId}-standard"]`).click();
+    await expect(page.locator(".match-card.is-matched")).toHaveCount(2);
+    await expect(page.locator(".match-toolbar__stats")).toContainText("뒤집은 횟수 1번");
+    await expect(page.locator(".match-toolbar__stats")).toContainText("찾은 짝 1 / 12");
+    await page.getByRole("button", { name: "새로 섞기" }).first().click();
+    await expect(page.locator(".match-toolbar__stats")).toContainText("찾은 짝 0 / 12");
+  });
+
+  test("수업 발표 모드: 뜻·지역 보기, 지도 문제, 토론·존중 약속을 키보드로 넘긴다", async ({ page }) => {
+    await page.goto("/#/present");
+    await expect(page.locator(".present-page")).toBeVisible();
+    await expect(page.locator(".present-counter")).toHaveText("1 / 6");
+    await page.locator(".present-reveal-actions .btn").click();
+    await expect(page.locator(".present-reveal")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".present-counter")).toHaveText("2 / 6");
+    await expect(page.locator(".present-region")).toHaveCount(6);
+    await page.locator(".present-region--jeju").click();
+    await expect(page.locator(".present-feedback")).toBeVisible();
+    await page.keyboard.press("End");
+    await expect(page.locator(".present-slide--promises")).toBeVisible();
+    await expect(page.locator(".present-promise")).toHaveCount(3);
+    await page.keyboard.press("Home");
+    await expect(page.locator(".present-counter")).toHaveText("1 / 6");
+  });
+
+  test("모둠 활동지 인쇄: A4 2쪽 진행표·토론 기록과 인쇄 전용 화면", async ({ page }) => {
+    await page.goto("/#/teacher?tab=print");
+    await expect(page.locator(".print-panel")).toBeVisible();
+    await page.locator('label.seg-option:has-text("모둠 활동지")').click();
+    await expect(page.locator(".print-summary")).toContainText("모둠 활동지 2쪽");
+    await expect(page.locator(".print-preview .print-sheet--worksheet")).toHaveCount(2);
+    await expect(page.locator(".print-preview .ws-table tbody tr")).toHaveCount(6);
+    await expect(page.locator(".print-preview .ws-promises li")).toHaveCount(3);
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator("#app")).toBeHidden();
+    await expect(page.locator("#print-root .print-sheet--worksheet")).toHaveCount(2);
+    await page.emulateMedia({ media: "screen" });
+  });
+
+  test("교사 팩 제작 마법사: 쉬운 오류 문구, 표현 넣기, 저장 후 목록 이동", async ({ page }) => {
+    await page.goto("/#/teacher?tab=make");
+    await expect(page.locator(".maker-panel")).toBeVisible();
+    await page.locator(".maker-entry-form button[type=submit]").click();
+    await expect(page.locator(".maker-panel > .error-panel")).toBeVisible();
+    await expect(page.locator(".maker-panel > .error-panel")).toContainText("지역 말");
+    await expect(page.locator(".maker-panel > .error-panel")).not.toContainText("review.reviewers");
+    await expect(page.locator(".maker-panel > .error-panel")).not.toContainText("acceptedRegions");
+
+    await page.fill("#maker-title", "우리 반 말 시험 팩");
+    await page.fill("#maker-description", "수업 전에 확인한 표현을 담은 시험용 팩입니다.");
+    await page.fill("#maker-source-1-title", "우리말샘");
+    await page.fill("#maker-source-1-publisher", "국립국어원");
+    await page.fill("#maker-word", "그랑께");
+    await page.fill("#maker-standard", "그러니까");
+    await page.fill("#maker-example-dialect", "그랑께 내일 다시 오소.");
+    await page.fill("#maker-example-standard", "그러니까 내일 다시 오세요.");
+    await page.fill("#maker-culture-note", "전라 지역에서 앞말을 이어 설명할 때 쓰는 말이에요.");
+    await page.fill("#maker-reviewers", "전라 지역 화자, 국어 교사");
+    await page.locator(".maker-entry-form button[type=submit]").click();
+    await expect(page.locator(".maker-draft-item")).toHaveCount(1);
+    await expect(page.locator(".maker-save-count")).toHaveText("저장할 표현 1개");
+    await page.locator(".maker-save-bar .btn-primary").click();
+    await expect(page.locator(".pack-panel")).toBeVisible();
+    await expect(page.locator(".pack-card__head h4")).toContainText("우리 반 말 시험 팩");
+    await expect(page.locator(".pack-card .badge-custom")).toContainText("교사 추가 팩");
+  });
+
+  test("지도 자세히 보기: 행정구역 안내와 권역 확대·전체 보기", async ({ page }) => {
+    await gotoHome(page);
+    await page.locator(".atlas-plate .map-details-button").click();
+    const dialog = page.locator("dialog.dialog--map-details[open]");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator(".map-details__item")).toHaveCount(6);
+    await expect(dialog).toContainText("서울특별시 · 인천광역시 · 경기도");
+    const before = await dialog.locator("svg.dialect-map").getAttribute("viewBox");
+    await dialog.locator('.map-details__zoom-btn[aria-label="제주 권역 크게 보기"]').click();
+    expect(await dialog.locator("svg.dialect-map").getAttribute("viewBox")).not.toBe(before);
+    await dialog.locator(".map-details__toolbar .btn").click();
+    expect(await dialog.locator("svg.dialect-map").getAttribute("viewBox")).toBe(before);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.dialog--map-details[open]")).toHaveCount(0);
   });
 });

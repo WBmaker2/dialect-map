@@ -29,14 +29,20 @@ import {
   type ImportPackResult,
 } from "../domain/custom-pack";
 import {
+  createBackup,
+  validateBackup,
+} from "../domain/backup";
+import {
   clearAllLocal,
   clearSession,
   loadCollection,
   loadCustomPacks,
+  loadReviewList,
   loadSession,
   loadSettings,
   saveCollection,
   saveCustomPacks,
+  saveReviewList,
   saveSession,
   saveSettings,
   sanitizeSettings,
@@ -48,7 +54,12 @@ export type StartQuizOptions = {
   region: RegionId | "all";
   count: number;
   seed?: number;
+  challenge?: boolean;
 };
+
+export type ImportBackupResult =
+  | { ok: true }
+  | { ok: false; errors: string[] };
 
 export function applySettingsToDocument(settings: Settings): void {
   if (typeof document === "undefined") return;
@@ -66,6 +77,7 @@ export function applySettingsToDocument(settings: Settings): void {
 export class AppStore {
   readonly builtinPack: DialectPack;
   collection: string[];
+  reviewList: string[];
   settings: Settings;
   customPacks: DialectPack[];
   allEntries: ResolvedEntry[] = [];
@@ -79,6 +91,7 @@ export class AppStore {
   constructor(builtin: DialectPack = builtinPackData) {
     this.builtinPack = builtin;
     this.collection = normalizeCollection(loadCollection());
+    this.reviewList = normalizeCollection(loadReviewList());
     this.settings = loadSettings();
     this.customPacks = this.validateStoredCustomPacks(loadCustomPacks());
     this.rebuildIndex();
@@ -165,6 +178,95 @@ export class AppStore {
     return changed;
   }
 
+  /** 틀린 문제의 표현을 ‘다시 볼 말’에 조용히 담는다. */
+  private addToReviewSilently(entryId: string): boolean {
+    if (!this.entryMap.has(entryId) || this.reviewList.includes(entryId)) return false;
+    this.reviewList = [...this.reviewList, entryId];
+    saveReviewList(this.reviewList);
+    return true;
+  }
+
+  removeFromReview(entryId: string): void {
+    if (!this.reviewList.includes(entryId)) return;
+    this.reviewList = this.reviewList.filter((id) => id !== entryId);
+    saveReviewList(this.reviewList);
+    this.notify();
+  }
+
+  clearReviewList(): void {
+    if (this.reviewList.length === 0) return;
+    this.reviewList = [];
+    saveReviewList([]);
+    this.notify();
+  }
+
+  exportBackupText(): string {
+    return createBackup(
+      {
+        collection: this.collection,
+        reviewList: this.reviewList,
+        settings: this.settings,
+        customPacks: this.customPacks,
+      },
+      this.localDate(),
+    );
+  }
+
+  /**
+   * 백업 파일을 검증하고 이 기기의 데이터를 백업 내용으로 바꾼다.
+   * 도감·다시 볼 말은 지금 존재하는 표현만 남기고, 진행 중인 퀴즈는 정리한다.
+   */
+  importBackup(raw: unknown): ImportBackupResult {
+    const result = validateBackup(raw, {
+      today: this.localDate(),
+      existingIds: this.builtinPack.entries.map((entry) => entry.id),
+      existingPackIds: [this.builtinPack.packId],
+    });
+    if (!result.ok) return result;
+    const { backup } = result;
+    const validIds = new Set<string>([
+      ...this.builtinPack.entries.map((entry) => entry.id),
+      ...backup.customPacks.flatMap((pack) => pack.entries.map((entry) => entry.id)),
+    ]);
+    const collection = [...new Set(backup.collection.filter((id) => validIds.has(id)))];
+    const reviewList = [...new Set(backup.reviewList.filter((id) => validIds.has(id)))];
+
+    const previous = {
+      customPacks: this.customPacks,
+      collection: this.collection,
+      reviewList: this.reviewList,
+      settings: this.settings,
+    };
+    const saved =
+      saveCustomPacks(backup.customPacks) &&
+      saveCollection(collection) &&
+      saveReviewList(reviewList) &&
+      saveSettings(backup.settings);
+    if (!saved) {
+      // 저장 공간 부족 등으로 중간에 실패하면 이전 저장 값으로 되돌린다.
+      saveCustomPacks(previous.customPacks);
+      saveCollection(previous.collection);
+      saveReviewList(previous.reviewList);
+      saveSettings(previous.settings);
+      return {
+        ok: false,
+        errors: ["이 기기의 저장 공간에 백업을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요."],
+      };
+    }
+
+    this.customPacks = backup.customPacks;
+    this.rebuildIndex();
+    this.collection = collection;
+    this.reviewList = reviewList;
+    this.settings = backup.settings;
+    this.quizSession = null;
+    this.quizResult = null;
+    clearSession();
+    applySettingsToDocument(this.settings);
+    this.notify();
+    return { ok: true };
+  }
+
   updateSettings(patch: Partial<Settings>): void {
     this.settings = sanitizeSettings({ ...this.settings, ...patch });
     saveSettings(this.settings);
@@ -181,6 +283,7 @@ export class AppStore {
   resetAllData(): void {
     clearAllLocal();
     this.collection = [];
+    this.reviewList = [];
     this.settings = { ...DEFAULT_SETTINGS };
     this.customPacks = [];
     this.quizSession = null;
@@ -233,6 +336,11 @@ export class AppStore {
       this.collection = nextCollection;
       saveCollection(nextCollection);
     }
+    const nextReview = this.reviewList.filter((entryId) => !removedEntryIds.has(entryId));
+    if (nextReview.length !== this.reviewList.length) {
+      this.reviewList = nextReview;
+      saveReviewList(nextReview);
+    }
 
     if (this.quizSession?.questions.some((question) => removedEntryIds.has(question.entryId))) {
       this.quizSession = null;
@@ -250,6 +358,7 @@ export class AppStore {
       region: options.region,
       count: options.count,
       seed: options.seed,
+      challenge: options.challenge,
     });
     this.quizResult = null;
     this.quizSession = session;
@@ -291,6 +400,7 @@ export class AppStore {
     };
     this.quizSession = next;
     this.collectSilently(question.entryId);
+    if (!correct) this.addToReviewSilently(question.entryId);
     saveSession(next);
     this.notify();
   }

@@ -56,6 +56,21 @@ describe("assetUrl", () => {
     expect(audioLicenseLabel("CC-BY-4.0")).toBe("CC BY 4.0");
     expect(audioLicenseLabel("written-consent")).toBe("서면 동의");
   });
+
+  it("교사 팩에 붙인 data URL 음원은 페이지 기준 주소로 바꾸지 않고 그대로 쓴다", async () => {
+    const dataUrl = "data:audio/mpeg;base64,SUQzBAAAAAAA";
+    expect(assetUrl(dataUrl, "https://example.test/dialect-map/")).toBe(dataUrl);
+
+    const audio = new FakeAudio();
+    const controller = new AudioController(() => audio);
+    const entry = makeEntry({
+      id: "custom-audio-01",
+      audio: makeAudioMeta({ src: dataUrl, durationSec: 1.5, license: "CC-BY-4.0" }),
+    });
+    await controller.toggle(entry);
+    expect(audio.src).toBe(dataUrl);
+    expect(controller.getSnapshot()).toEqual({ entryId: "custom-audio-01", status: "playing", durationSec: 1.5 });
+  });
 });
 
 describe("AudioController", () => {

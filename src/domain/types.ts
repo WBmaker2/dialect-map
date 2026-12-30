@@ -106,6 +106,8 @@ export type QuizSession = {
   index: number;
   answers: QuizAnswer[];
   startedAt: number;
+  /** true면 지도·예문 문제의 힌트를 먼저 숨기고, 필요할 때 펼친다. */
+  challenge?: boolean;
 };
 
 export type Settings = {
@@ -121,6 +123,23 @@ export const DEFAULT_SETTINGS: Settings = {
   reducedMotion: false,
   showReviewInfo: true,
 };
+
+/** 저장소·백업에서 읽은 설정을 안전한 기본값과 함께 되살린다. */
+export function sanitizeSettings(raw: unknown): Settings {
+  const source = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
+  return {
+    fontSize: source.fontSize === "lg" ? "lg" : "md",
+    theme: source.theme === "dark" ? "dark" : "light",
+    reducedMotion:
+      typeof source.reducedMotion === "boolean"
+        ? source.reducedMotion
+        : DEFAULT_SETTINGS.reducedMotion,
+    showReviewInfo:
+      typeof source.showReviewInfo === "boolean"
+        ? source.showReviewInfo
+        : DEFAULT_SETTINGS.showReviewInfo,
+  };
+}
 
 export type QuizResult = {
   total: number;

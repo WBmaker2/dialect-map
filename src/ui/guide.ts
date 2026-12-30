@@ -1,6 +1,24 @@
 import { h, iconSpan } from "./dom";
 import { dialogHeader, nextDialogId, showDialog } from "./overlay";
 
+const SHORT_FLOW = [
+  {
+    time: "2분",
+    title: "오늘의 방언",
+    description: "오늘의 표현을 함께 읽고 뜻을 짐작해 본 뒤 카드로 확인해요.",
+  },
+  {
+    time: "7분",
+    title: "지도 퀴즈 3~5문제",
+    description: "지도에서 찾기 문제를 풀고, 틀려도 해설을 먼저 읽어요.",
+  },
+  {
+    time: "3~5분",
+    title: "한 줄 나누기",
+    description: "“오늘 새로 알게 된 점”을 한 줄씩 말해 보며 마무리해요.",
+  },
+];
+
 const LESSON_FLOW = [
   {
     time: "3분",
@@ -24,7 +42,7 @@ const LESSON_FLOW = [
   },
 ];
 
-const DISCUSSION_QUESTIONS = [
+export const DISCUSSION_QUESTIONS = [
   "같은 뜻을 여러 지역에서 다르게 말하는 이유는 무엇일까요?",
   "표준어와 지역 말은 어떤 관계일까요?",
   "한 표현이 여러 지역에서 쓰인다는 것은 무엇을 알려 줄까요?",
@@ -32,7 +50,7 @@ const DISCUSSION_QUESTIONS = [
   "우리 주변에서 지역 말을 볼 수 있는 곳은 어디일까요?",
 ];
 
-const RESPECT_PROMISES = [
+export const RESPECT_PROMISES = [
   "지역 말을 흉내 내며 웃지 않아요.",
   "표준어를 쓰는 사람과 지역 말을 쓰는 사람을 모두 존중해요.",
   "같은 말이라도 지역에 따라 뜻과 쓰임이 다를 수 있음을 인정해요.",
@@ -46,7 +64,7 @@ export function buildGuideContent(): HTMLElement {
       "p",
       { class: "inline-note" },
       iconSpan("info", "inline-note__icon"),
-      "40분 수업 흐름이에요. 10~15분으로 줄일 때는 ‘오늘의 방언 → 지도 퀴즈 5문제 → 해설 나누기’만 해도 좋아요.",
+      "40분 수업 흐름과 10~15분 짧은 활동 흐름을 함께 담았어요. 화면으로 바로 진행할 때는 홈의 ‘수업 발표 모드’를 열어 오늘의 방언 → 지도 문제 3개 → 토론 질문·존중 약속 순서로 넘겨도 좋아요.",
     ),
     h(
       "section",
@@ -56,6 +74,33 @@ export function buildGuideContent(): HTMLElement {
         "ol",
         { class: "lesson-flow" },
         ...LESSON_FLOW.map((step, index) =>
+          h(
+            "li",
+            { class: "lesson-step" },
+            h("span", { class: "lesson-step__num", "aria-hidden": "true" }, String(index + 1).padStart(2, "0")),
+            h(
+              "div",
+              { class: "lesson-step__body" },
+              h(
+                "div",
+                { class: "lesson-step__head" },
+                h("h4", {}, step.title),
+                h("span", { class: "time-chip" }, step.time),
+              ),
+              h("p", {}, step.description),
+            ),
+          ),
+        ),
+      ),
+    ),
+    h(
+      "section",
+      { class: "guide-section", "aria-labelledby": "guide-short-title" },
+      h("h3", { id: "guide-short-title", class: "guide-heading" }, "10~15분 짧은 활동 흐름"),
+      h(
+        "ol",
+        { class: "lesson-flow lesson-flow--short" },
+        ...SHORT_FLOW.map((step, index) =>
           h(
             "li",
             { class: "lesson-step" },

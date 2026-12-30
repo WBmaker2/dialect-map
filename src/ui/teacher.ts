@@ -2,7 +2,7 @@ import type { AppStore } from "../app/store";
 import type { RegionId } from "../domain/types";
 import { REGION_IDS } from "../domain/types";
 import { REGION_LIST, regionLabelList } from "../domain/regions";
-import { primaryRegion } from "../domain/entries";
+import { humanizePackError, primaryRegion } from "../domain/entries";
 import {
   MAX_CUSTOM_PACKS,
   MAX_PACK_FILE_BYTES,
@@ -18,22 +18,31 @@ import { openConfirmDialog, showToast } from "./overlay";
 import {
   DEFAULT_PRINT_OPTIONS,
   buildPrintSheets,
+  buildWorksheetSheets,
   countPrintPages,
-  fillPrintRoot,
+  fillPrintRootNodes,
+  worksheetSummary,
   type PrintOptions,
 } from "./print";
+import { buildPackMakerPanel } from "./pack-maker";
 
-type TeacherTab = "print" | "pack" | "guide";
+type TeacherTab = "print" | "pack" | "make" | "guide";
 
-const TAB_ITEMS: { id: TeacherTab; label: string; icon: "printer" | "upload" | "help" }[] = [
-  { id: "print", label: "말 카드 인쇄", icon: "printer" },
+const TAB_ITEMS: {
+  id: TeacherTab;
+  label: string;
+  icon: "printer" | "upload" | "file" | "help";
+}[] = [
+  { id: "print", label: "인쇄", icon: "printer" },
   { id: "pack", label: "지역 말 팩", icon: "upload" },
+  { id: "make", label: "팩 만들기", icon: "file" },
   { id: "guide", label: "수업 가이드", icon: "help" },
 ];
 
 export function renderTeacher(root: HTMLElement, store: AppStore): void {
   const tabParam = store.route.params.get("tab");
-  const tab: TeacherTab = tabParam === "pack" || tabParam === "guide" ? tabParam : "print";
+  const tab: TeacherTab =
+    tabParam === "pack" || tabParam === "make" || tabParam === "guide" ? tabParam : "print";
 
   const tabs = h(
     "nav",
@@ -52,7 +61,14 @@ export function renderTeacher(root: HTMLElement, store: AppStore): void {
     ),
   );
 
-  const panel = tab === "print" ? buildPrintPanel(store) : tab === "pack" ? buildPackPanel(store) : buildGuidePanel();
+  const panel =
+    tab === "print"
+      ? buildPrintPanel(store)
+      : tab === "pack"
+        ? buildPackPanel(store)
+        : tab === "make"
+          ? buildPackMakerPanel(store)
+          : buildGuidePanel();
 
   root.appendChild(
     h(
@@ -63,7 +79,7 @@ export function renderTeacher(root: HTMLElement, store: AppStore): void {
         { class: "page-head" },
         h("p", { class: "eyebrow" }, "교사용"),
         h("h1", { tabindex: "-1" }, "수업 도구"),
-        h("p", { class: "page-lead" }, "수업 흐름을 준비하고, 모둠 활동용 말 카드를 인쇄하고, 우리 지역 말 팩을 더할 수 있어요."),
+        h("p", { class: "page-lead" }, "수업 흐름을 준비하고, 말 카드와 모둠 활동지를 인쇄하고, 화면에서 우리 지역 말 팩을 직접 만들 수 있어요."),
       ),
       tabs,
       panel,
@@ -73,6 +89,7 @@ export function renderTeacher(root: HTMLElement, store: AppStore): void {
 
 function buildPrintPanel(store: AppStore): HTMLElement {
   let regionFilter: RegionId | "all" = "all";
+  let printKind: "cards" | "worksheet" = "cards";
   const options: PrintOptions = { ...DEFAULT_PRINT_OPTIONS };
 
   const regionSelect = h(
@@ -100,6 +117,44 @@ function buildPrintPanel(store: AppStore): HTMLElement {
     "인쇄하기",
   );
 
+  const cardsControls = h(
+    "div",
+    { class: "print-option-grid" },
+    h(
+      "div",
+      { class: "control-field" },
+      h("label", { class: "field-label", for: "print-region" }, "인쇄할 범위"),
+      regionSelect,
+    ),
+    h(
+      "div",
+      { class: "control-checks" },
+      h(
+        "label",
+        { class: "check-row", for: "print-answers" },
+        answersCheck,
+        h("span", {}, h("strong", {}, "정답과 해설 포함"), h("small", {}, "뜻·예문·문화 메모·출처를 함께 인쇄해요.")),
+      ),
+      h(
+        "label",
+        { class: "check-row", for: "print-blank" },
+        blankCheck,
+        h("span", {}, h("strong", {}, "예문을 빈칸으로 인쇄"), h("small", {}, "표준어 예문에서 뜻 부분을 빈칸으로 바꿔요.")),
+      ),
+    ),
+  );
+
+  const worksheetInfo = h(
+    "div",
+    { class: "print-option-info", hidden: true },
+    h(
+      "p",
+      { class: "inline-note" },
+      iconSpan("info", "inline-note__icon"),
+      "6개 권역 전체를 담은 모둠 활동지예요. 1쪽은 6권역 진행표와 새로 알게 된 점·궁금한 점, 2쪽은 토론 질문 기록·존중 수업 약속·오늘의 한 줄로 된 A4 2장이에요.",
+    ),
+  );
+
   const getEntries = () =>
     store.allEntries.filter((resolved) => {
       if (regionFilter === "all") return true;
@@ -109,13 +164,59 @@ function buildPrintPanel(store: AppStore): HTMLElement {
   const update = (): void => {
     const entries = getEntries();
     const pages = countPrintPages(entries.length);
-    summary.textContent = entries.length > 0
-      ? `말 카드 ${entries.length}장 · A4 ${pages}쪽 · 한 쪽에 4장`
-      : "이 권역에는 인쇄할 표현이 없어요.";
-    preview.replaceChildren(...buildPrintSheets(entries, options));
-    if (printRoot) fillPrintRoot(printRoot, entries, options);
-    printButton.disabled = entries.length === 0;
+    let sheets: HTMLElement[];
+    if (printKind === "cards") {
+      summary.textContent = entries.length > 0
+        ? `말 카드 ${entries.length}장 · A4 ${pages}쪽 · 한 쪽에 4장`
+        : "이 권역에는 인쇄할 표현이 없어요.";
+      sheets = buildPrintSheets(entries, options);
+      printButton.disabled = entries.length === 0;
+    } else {
+      summary.textContent = worksheetSummary(store.builtinPack.isSample);
+      sheets = buildWorksheetSheets({
+        sampleNotice: store.builtinPack.isSample ? "예시 데이터 · 지역 화자·국어 교사 검수 전" : "",
+      });
+      printButton.disabled = false;
+    }
+    cardsControls.hidden = printKind !== "cards";
+    worksheetInfo.hidden = printKind !== "worksheet";
+    preview.replaceChildren(...sheets.map((sheet) => sheet.cloneNode(true) as HTMLElement));
+    if (printRoot) fillPrintRootNodes(printRoot, sheets);
   };
+
+  const kindOptions = h(
+    "div",
+    { class: "seg-group print-kind-group", role: "radiogroup", "aria-label": "인쇄할 종류" },
+    h(
+      "label",
+      { class: "seg-option" },
+      h("input", {
+        type: "radio",
+        name: "print-kind",
+        value: "cards",
+        checked: true,
+        onChange: () => {
+          printKind = "cards";
+          update();
+        },
+      }),
+      h("span", {}, "말 카드"),
+    ),
+    h(
+      "label",
+      { class: "seg-option" },
+      h("input", {
+        type: "radio",
+        name: "print-kind",
+        value: "worksheet",
+        onChange: () => {
+          printKind = "worksheet";
+          update();
+        },
+      }),
+      h("span", {}, "모둠 활동지"),
+    ),
+  );
 
   regionSelect.addEventListener("change", () => {
     regionFilter = (REGION_IDS as readonly string[]).includes(regionSelect.value)
@@ -140,35 +241,24 @@ function buildPrintPanel(store: AppStore): HTMLElement {
     h(
       "div",
       { class: "panel-head" },
-      h("h2", { id: "print-panel-title" }, "말 카드 인쇄"),
-      h("p", {}, "A4 한 장에 카드 4장을 2×2로 배치해요. 흑백에서도 표현·뜻·권역·출처가 읽히도록 정답 표시를 색이 아닌 ‘정답’ 글자로 넣었어요."),
+      h("h2", { id: "print-panel-title" }, "말 카드·모둠 활동지 인쇄"),
+      h(
+        "p",
+        {},
+        "말 카드는 A4 한 장에 4장을 2×2로 배치하고, 흑백에서도 표현·뜻·권역·출처가 읽히도록 ‘정답’ 글자로 표시해요. 모둠 활동지는 6권역 진행표와 토론 기록 칸을 담은 A4 2장이에요.",
+      ),
+    ),
+    h(
+      "div",
+      { class: "print-kind-bar no-print" },
+      kindOptions,
+      printButton,
     ),
     h(
       "div",
       { class: "teacher-controls print-controls no-print card" },
-      h(
-        "div",
-        { class: "control-field" },
-        h("label", { class: "field-label", for: "print-region" }, "인쇄할 범위"),
-        regionSelect,
-      ),
-      h(
-        "div",
-        { class: "control-checks" },
-        h(
-          "label",
-          { class: "check-row", for: "print-answers" },
-          answersCheck,
-          h("span", {}, h("strong", {}, "정답과 해설 포함"), h("small", {}, "뜻·예문·문화 메모·출처를 함께 인쇄해요.")),
-        ),
-        h(
-          "label",
-          { class: "check-row", for: "print-blank" },
-          blankCheck,
-          h("span", {}, h("strong", {}, "예문을 빈칸으로 인쇄"), h("small", {}, "표준어 예문에서 뜻 부분을 빈칸으로 바꿔요.")),
-        ),
-      ),
-      printButton,
+      cardsControls,
+      worksheetInfo,
     ),
     h(
       "div",
@@ -182,7 +272,7 @@ function buildPrintPanel(store: AppStore): HTMLElement {
           "p",
           { class: "sample-footnote no-print" },
           iconSpan("info", "sample-footnote__icon"),
-          "내장 표현은 예시 데이터예요. 카드에도 ‘예시 데이터’ 안내가 함께 인쇄돼요.",
+          "내장 표현은 예시 데이터예요. 카드·활동지에도 ‘예시 데이터’ 안내가 함께 인쇄돼요.",
         )
       : null,
   );
@@ -198,7 +288,7 @@ function buildGuidePanel(): HTMLElement {
       "div",
       { class: "panel-head" },
       h("h2", { id: "guide-panel-title" }, "수업 가이드"),
-      h("p", {}, "오늘의 방언으로 시작해 지도 퀴즈, 모둠 말 카드, 토론으로 이어지는 40분 수업 흐름이에요."),
+      h("p", {}, "오늘의 방언으로 시작해 지도 퀴즈, 모둠 말 카드, 토론으로 이어지는 40분 수업 흐름과 10~15분 짧은 활동 흐름을 함께 담았어요."),
     ),
     buildGuideContent(),
   );
@@ -212,7 +302,7 @@ function buildPackPanel(store: AppStore): HTMLElement {
     errorBox.append(
       h("strong", {}, "팩을 가져오지 못했어요."),
       h("p", {}, "한 항목이라도 문제가 있으면 팩 전체를 가져오지 않아요. 아래 내용을 고친 뒤 다시 불러와 주세요."),
-      h("ul", {}, ...errors.map((error) => h("li", {}, error))),
+      h("ul", {}, ...errors.map((error) => h("li", {}, humanizePackError(error)))),
     );
     errorBox.focus();
   };
@@ -232,7 +322,7 @@ function buildPackPanel(store: AppStore): HTMLElement {
       if (!file) return;
       try {
         if (file.size > MAX_PACK_FILE_BYTES) {
-          showErrors([`JSON 파일이 너무 커요. ${Math.round(MAX_PACK_FILE_BYTES / 1024)}KB 이하의 교사 팩 파일을 올려 주세요.`]);
+          showErrors([`JSON 파일이 너무 커요. ${Math.round(MAX_PACK_FILE_BYTES / (1024 * 1024))}MB 이하의 교사 팩 파일을 올려 주세요.`]);
           return;
         }
         const text = await file.text();
@@ -273,7 +363,7 @@ function buildPackPanel(store: AppStore): HTMLElement {
         { class: "empty-card" },
         h("span", { class: "empty-card__icon", "aria-hidden": "true" }, icon("upload")),
         h("strong", {}, "아직 더한 교사 팩이 없어요."),
-        h("p", {}, "예시 JSON을 내려받아 형식을 확인한 뒤, 우리 지역 말 팩을 첫 번째로 더해 보세요."),
+        h("p", {}, "예시 JSON을 내려받아 형식을 확인하거나, ‘화면에서 팩 만들기’로 우리 지역 말 팩을 첫 번째로 만들어 보세요."),
       ),
     );
   } else {
@@ -360,7 +450,7 @@ function buildPackPanel(store: AppStore): HTMLElement {
       "div",
       { class: "panel-head" },
       h("h2", { id: "pack-panel-title" }, "우리 지역 말 팩 더하기"),
-      h("p", {}, "지역 화자와 국어 교사가 검수한 표현을 JSON 팩으로 불러와요. 한 팩에 30개까지, 이 기기에 최대 5팩까지 저장돼요. 가져온 표현에는 ‘교사 추가 팩’ 배지가 붙어요."),
+      h("p", {}, "지역 화자와 국어 교사가 검수한 표현을 JSON 팩으로 불러오거나, 화면에서 직접 만들 수 있어요. 한 팩에 30개까지, 이 기기에 최대 5팩까지 저장돼요. 가져온 표현에는 ‘교사 추가 팩’ 배지가 붙어요."),
     ),
     h(
       "div",
@@ -379,6 +469,15 @@ function buildPackPanel(store: AppStore): HTMLElement {
           "JSON 파일 고르기",
         ),
         fileInput,
+        h(
+          "a",
+          {
+            class: "btn btn-secondary",
+            href: "#/teacher?tab=make",
+          },
+          iconSpan("edit", "btn-icon"),
+          "화면에서 팩 만들기",
+        ),
         h(
           "a",
           {
@@ -408,7 +507,8 @@ function buildPackPanel(store: AppStore): HTMLElement {
           h("li", {}, "출처: id, title, publisher, retrievedAt(YYYY-MM-DD), 공개 주소가 있으면 https URL"),
           h("li", {}, "표현: id, word, standard, exampleDialect, exampleStandard, acceptedRegions, category, cultureNote, hint(선택), sources, review, reviewStatus(\"reviewed\"), audio(선택)"),
           h("li", {}, "표준어 예문에는 표준어 뜻이 그대로 들어 있어야 예문 빈칸 문제를 만들 수 있어요."),
-          h("li", {}, "음원을 넣을 때는 audio/dialect/ 아래 mp3 또는 ogg 파일, 3초 이하·30KB 이하, 화자 표기와 라이선스가 필요해요."),
+          h("li", {}, "음원은 audio/dialect/ 아래 mp3·ogg 파일이거나, 제작 마법사에서 붙인 3초 이하·30KB 이하 data:audio/mpeg·ogg 형식이에요. 화자 표기와 라이선스가 필요해요."),
+          h("li", {}, "JSON 파일은 2MB 이하까지 가져올 수 있어요. 음원을 data URL로 품은 팩도 이 범위 안에 들어요."),
         ),
       ),
     ),

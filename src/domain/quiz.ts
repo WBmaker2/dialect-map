@@ -19,6 +19,8 @@ export type QuizSessionOptions = {
   count: number;
   seed?: number;
   now?: number;
+  /** true면 지도·예문 문제의 힌트를 먼저 숨긴다. */
+  challenge?: boolean;
 };
 
 export const QUIZ_MODE_LABELS: Record<QuizMode | "mixed", string> = {
@@ -243,6 +245,7 @@ export function buildQuizSession(
     index: 0,
     answers: [],
     startedAt,
+    ...(opts.challenge ? { challenge: true } : {}),
   };
 }
 
@@ -325,6 +328,7 @@ export function isQuizSession(value: unknown): value is QuizSession {
   }
   if (!Array.isArray(value.questions) || value.questions.length === 0) return false;
   if (!value.questions.every(isQuestion)) return false;
+  if (value.challenge !== undefined && typeof value.challenge !== "boolean") return false;
   if (!Number.isInteger(value.index) || (value.index as number) < 0 || (value.index as number) >= value.questions.length) {
     return false;
   }

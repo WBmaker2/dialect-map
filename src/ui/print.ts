@@ -1,9 +1,10 @@
 import type { ResolvedEntry } from "../domain/types";
-import { REGIONS, regionPatternLabel, regionName } from "../domain/regions";
+import { REGIONS, REGION_LIST, regionPatternLabel, regionName } from "../domain/regions";
 import { CATEGORY_LABELS, primaryRegion, reviewLine } from "../domain/entries";
 import { blankOutStandard } from "../domain/quiz";
 import { h } from "./dom";
 import { sourceListFromEntry } from "./entry-card";
+import { DISCUSSION_QUESTIONS, RESPECT_PROMISES } from "./guide";
 
 export type PrintOptions = {
   includeAnswers: boolean;
@@ -143,5 +144,182 @@ export function countPrintPages(entryCount: number): number {
 }
 
 export function fillPrintRoot(root: HTMLElement, entries: ResolvedEntry[], options: PrintOptions): void {
-  root.replaceChildren(...buildPrintSheets(entries, options));
+  fillPrintRootNodes(root, buildPrintSheets(entries, options));
+}
+
+/** 카드 시트든 활동지 시트든 만든 인쇄용 노드를 #print-root에 그대로 넣는다. */
+export function fillPrintRootNodes(root: HTMLElement, sheets: HTMLElement[]): void {
+  root.replaceChildren(...sheets.map((sheet) => sheet.cloneNode(true) as HTMLElement));
+}
+
+export type WorksheetOptions = {
+  /** 활동지 아래에 넣을 예시 데이터 안내. 없으면 넣지 않는다. */
+  sampleNotice?: string;
+};
+
+function worksheetLines(count: number): HTMLElement {
+  return h(
+    "div",
+    { class: "ws-lines", "aria-hidden": "true" },
+    ...Array.from({ length: count }, () => h("span", { class: "ws-line" })),
+  );
+}
+
+/**
+ * 모둠 활동지 A4 2쪽.
+ * 1쪽: 모둠 정보·6권역 진행표·새로 알게 된 점·더 궁금한 점
+ * 2쪽: 토론 질문 기록·존중 약속 확인·오늘의 한 줄
+ */
+export function buildWorksheetSheets(options: WorksheetOptions = {}): HTMLElement[] {
+  const sampleNotice = options.sampleNotice?.trim() ?? "";
+
+  const pageOne = h(
+    "section",
+    { class: "print-sheet print-sheet--worksheet print-worksheet print-worksheet--1", "aria-label": "모둠 활동지 1쪽" },
+    h(
+      "header",
+      { class: "ws-head" },
+      h("p", { class: "ws-kicker" }, "방언 지도 · 모둠 활동지"),
+      h("h1", { class: "ws-title" }, "우리 지역 말 탐구"),
+      h(
+        "div",
+        { class: "ws-info-row" },
+        h("span", { class: "ws-info-field ws-info-field--wide" }, "모둠 이름"),
+        h("span", { class: "ws-info-field ws-info-field--wide" }, "구성원"),
+        h("span", { class: "ws-info-field" }, "날짜"),
+      ),
+    ),
+    h(
+      "section",
+      { class: "ws-section" },
+      h("h2", { class: "ws-heading" }, "1. 모둠 진행표"),
+      h(
+        "p",
+        { class: "ws-help" },
+        "말 카드를 보며 6개 권역에서 기억할 표현을 하나씩 골라 적어요. 뜻을 확인했으면 마지막 칸에 표시해요.",
+      ),
+      h(
+        "table",
+        { class: "ws-table" },
+        h(
+          "thead",
+          {},
+          h(
+            "tr",
+            {},
+            h("th", { scope: "col", class: "ws-col-region" }, "권역"),
+            h("th", { scope: "col" }, "기억할 표현"),
+            h("th", { scope: "col" }, "표준어 뜻"),
+            h("th", { scope: "col", class: "ws-col-check" }, "확인"),
+          ),
+        ),
+        h(
+          "tbody",
+          {},
+          ...REGION_LIST.map((region) =>
+            h(
+              "tr",
+              {},
+              h(
+                "th",
+                { scope: "row", class: "ws-region-cell" },
+                h("strong", {}, region.name),
+                h("span", {}, region.patternName),
+              ),
+              h("td", {}),
+              h("td", {}),
+              h("td", { class: "ws-check-cell" }, h("span", { class: "ws-check-box", "aria-hidden": "true" })),
+            ),
+          ),
+        ),
+      ),
+    ),
+    h(
+      "section",
+      { class: "ws-section" },
+      h("h2", { class: "ws-heading" }, "2. 새로 알게 된 점"),
+      worksheetLines(4),
+    ),
+    h(
+      "section",
+      { class: "ws-section" },
+      h("h2", { class: "ws-heading" }, "3. 더 궁금한 점"),
+      worksheetLines(3),
+    ),
+    h(
+      "footer",
+      { class: "ws-foot" },
+      h("span", {}, sampleNotice || "학습용 6권역 지도 · 지역 말을 존중하며 배워요"),
+      h("span", {}, "1 / 2"),
+    ),
+  );
+
+  const discussionPrompts = DISCUSSION_QUESTIONS.slice(0, 3);
+
+  const pageTwo = h(
+    "section",
+    { class: "print-sheet print-sheet--worksheet print-worksheet print-worksheet--2", "aria-label": "모둠 활동지 2쪽" },
+    h(
+      "header",
+      { class: "ws-head ws-head--compact" },
+      h("p", { class: "ws-kicker" }, "방언 지도 · 모둠 활동지"),
+      h("h1", { class: "ws-title" }, "함께 이야기하고 약속해요"),
+    ),
+    h(
+      "section",
+      { class: "ws-section" },
+      h("h2", { class: "ws-heading" }, "4. 토론 질문에 답해 보기"),
+      h("p", { class: "ws-help" }, "모둠에서 고른 질문 두 가지를 중심으로 이야기하고, 친구들의 생각을 짧게 적어요."),
+      h(
+        "ol",
+        { class: "ws-discussion-list" },
+        ...discussionPrompts.map((question) =>
+          h(
+            "li",
+            { class: "ws-discussion" },
+            h("p", { class: "ws-discussion__question" }, question),
+            worksheetLines(2),
+          ),
+        ),
+      ),
+    ),
+    h(
+      "section",
+      { class: "ws-section" },
+      h("h2", { class: "ws-heading" }, "5. 존중 수업 약속"),
+      h(
+        "ul",
+        { class: "ws-promises" },
+        ...RESPECT_PROMISES.map((promise) =>
+          h(
+            "li",
+            {},
+            h("span", { class: "ws-check-box", "aria-hidden": "true" }),
+            h("span", {}, promise),
+          ),
+        ),
+      ),
+    ),
+    h(
+      "section",
+      { class: "ws-section" },
+      h("h2", { class: "ws-heading" }, "6. 오늘의 한 줄"),
+      worksheetLines(2),
+    ),
+    h(
+      "footer",
+      { class: "ws-foot" },
+      h("span", {}, "배운 점: 서로 다른 말을 틀린 말이 아니라 각자의 말로 존중해요."),
+      h("span", {}, "2 / 2"),
+    ),
+  );
+
+  return [pageOne, pageTwo];
+}
+
+/** 활동지 미리보기에 쓰는 안내 문구. */
+export function worksheetSummary(sample: boolean): string {
+  return sample
+    ? "모둠 활동지 2쪽 · A4 2장 (1쪽 진행표·기록, 2쪽 토론·존중 약속) · 예시 데이터 안내 포함"
+    : "모둠 활동지 2쪽 · A4 2장 (1쪽 진행표·기록, 2쪽 토론·존중 약속)";
 }

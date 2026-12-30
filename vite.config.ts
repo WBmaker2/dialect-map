@@ -4,8 +4,10 @@ import { join, relative, resolve, sep } from "node:path";
 import { defineConfig } from "vitest/config";
 import type { Plugin } from "vite";
 
+// media-src에 data:를 허용하는 이유: 제작 마법사에서 붙인 30KB 이하 음원을
+// data URL로 교사 팩 JSON에 담아 오프라인에서도 재생하기 때문이다.
 const CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'";
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'";
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -114,6 +116,13 @@ self.addEventListener('activate', (event) => {
     );
     await self.clients.claim();
   })());
+});
+
+// 업데이트 안내에서 사용자가 ‘새로고침’을 눌렀을 때만 기다리던 새 버전을 활성화한다.
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {

@@ -110,13 +110,15 @@ function validateSources(pack, prefix = "") {
 }
 
 function validateEntries(pack, sourceMap, { kind, prefix = "" }) {
-  const expectations = kind === "builtin" ? { count: 60, perRegion: 10 } : { count: null, perRegion: null };
+  const BUILTIN_SIZES = [60, 120];
   if (!Array.isArray(pack.entries)) {
     errors.push(`${prefix}entries: 표현 목록이 필요해요.`);
     return [];
   }
-  if (kind === "builtin" && pack.entries.length !== expectations.count) {
-    errors.push(`내장 팩은 표현이 정확히 60개여야 해요. (현재 ${pack.entries.length}개)`);
+  const builtinSizeValid = BUILTIN_SIZES.includes(pack.entries.length);
+  const perRegion = kind === "builtin" && builtinSizeValid ? pack.entries.length / 6 : null;
+  if (kind === "builtin" && !builtinSizeValid) {
+    errors.push(`내장 팩은 표현이 60개 또는 120개여야 해요. (현재 ${pack.entries.length}개)`);
   }
   if (kind === "custom") {
     if (pack.entries.length === 0) errors.push(`${prefix}entries: 표현이 1개 이상 있어야 해요.`);
@@ -232,22 +234,28 @@ function validateEntries(pack, sourceMap, { kind, prefix = "" }) {
     }
 
     if (entry.audio !== undefined) {
-      validateAudio(entry.audio, `${p}.audio`);
+      validateAudio(entry.audio, `${p}.audio`, kind);
     }
     entries.push(entry);
   });
 
-  if (kind === "builtin") {
+  if (kind === "builtin" && perRegion !== null) {
     for (const regionId of REGION_IDS) {
-      if (regionCounts[regionId] !== expectations.perRegion) {
-        errors.push(`${REGION_NAMES[regionId]} 권역 표현이 10개여야 해요. (현재 ${regionCounts[regionId]}개)`);
+      if (regionCounts[regionId] !== perRegion) {
+        errors.push(`${REGION_NAMES[regionId]} 권역 표현이 ${perRegion}개여야 해요. (현재 ${regionCounts[regionId]}개)`);
       }
     }
   }
   return entries;
 }
 
-function validateAudio(audio, p) {
+function base64ByteLength(base64) {
+  if (typeof base64 !== "string" || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64) || base64.length % 4 !== 0) return null;
+  const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
+  return (base64.length / 4) * 3 - padding;
+}
+
+function validateAudio(audio, p, kind) {
   if (!isRecord(audio)) {
     errors.push(`${p}: 객체여야 해요.`);
     return;
@@ -255,14 +263,29 @@ function validateAudio(audio, p) {
   if (typeof audio.durationSec !== "number" || !(audio.durationSec > 0) || audio.durationSec > 3) {
     errors.push(`${p}.durationSec: 0초보다 길고 3초 이하여야 해요.`);
   }
-  if (typeof audio.src !== "string" || !/^(?:\/)?audio\/dialect\/[a-z0-9][a-z0-9_-]*\.(?:mp3|ogg)$/i.test(audio.src)) {
-    errors.push(`${p}.src: audio/dialect/ 아래의 mp3 또는 ogg 파일이어야 해요.`);
-  } else {
-    const file = resolve(root, "public", audio.src.replace(/^\/+/, ""));
-    if (!existsSync(file)) {
-      errors.push(`${p}.src: 음원 파일이 없어요 (${audio.src}).`);
-    } else if (statSync(file).size > 30 * 1024) {
-      errors.push(`${p}.src: 음원 파일이 30KB를 넘어요 (${statSync(file).size} bytes).`);
+  const isBundlePath = typeof audio.src === "string" && /^(?:\/)?audio\/dialect\/[a-z0-9][a-z0-9_-]*\.(?:mp3|ogg)$/i.test(audio.src);
+  const dataMatch = typeof audio.src === "string" ? /^data:audio\/(mpeg|ogg);base64,([A-Za-z0-9+/]+={0,2})$/.exec(audio.src) : null;
+  if (kind === "builtin") {
+    if (!isBundlePath) {
+      errors.push(`${p}.src: audio/dialect/ 아래의 mp3 또는 ogg 파일이어야 해요.`);
+    } else {
+      const file = resolve(root, "public", audio.src.replace(/^\/+/, ""));
+      if (!existsSync(file)) {
+        errors.push(`${p}.src: 음원 파일이 없어요 (${audio.src}).`);
+      } else if (statSync(file).size > 30 * 1024) {
+        errors.push(`${p}.src: 음원 파일이 30KB를 넘어요 (${statSync(file).size} bytes).`);
+      }
+    }
+  } else if (!isBundlePath) {
+    if (!dataMatch) {
+      errors.push(`${p}.src: 음원은 audio/dialect/ 아래 파일이거나 30KB 이하의 data:audio/mpeg·ogg 형식이어야 해요.`);
+    } else {
+      const bytes = base64ByteLength(dataMatch[2]);
+      if (bytes === null) {
+        errors.push(`${p}.src: 음원 데이터가 올바른 base64 형식이 아니에요.`);
+      } else if (bytes > 30 * 1024) {
+        errors.push(`${p}.src: 음원 파일이 30KB를 넘어요 (${bytes} bytes).`);
+      }
     }
   }
   checkText(`${p}.speakerCredit`, audio.speakerCredit, 80);

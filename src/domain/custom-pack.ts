@@ -3,7 +3,8 @@ import { localDateString, validateDialectPack } from "./entries";
 
 export const MAX_CUSTOM_PACKS = 5;
 export const MAX_ENTRIES_PER_PACK = 30;
-export const MAX_PACK_FILE_BYTES = 256 * 1024;
+/** 음원을 data URL로 품은 교사 팩(30표현 × 30KB)도 들어올 수 있는 크기. */
+export const MAX_PACK_FILE_BYTES = 2 * 1024 * 1024;
 
 export type ImportPackResult =
   | { ok: true; pack: DialectPack }
@@ -52,7 +53,7 @@ export function parseCustomPackText(
   existingPackIds: Iterable<string> = [],
 ): ImportPackResult {
   if (new TextEncoder().encode(text).length > MAX_PACK_FILE_BYTES) {
-    return { ok: false, errors: ["JSON 파일이 너무 커요. 256KB 이하의 교사 팩 파일을 올려 주세요."] };
+    return { ok: false, errors: ["JSON 파일이 너무 커요. 2MB 이하의 교사 팩 파일을 올려 주세요."] };
   }
   let raw: unknown;
   try {

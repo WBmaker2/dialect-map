@@ -5,6 +5,7 @@ import { progressByRegion, totalProgress } from "../domain/collection";
 import { CATEGORY_LABELS, primaryRegion } from "../domain/entries";
 import { h, icon, iconSpan } from "./dom";
 import { createDialectMap } from "./map";
+import { mapDetailsButton } from "./map-dialog";
 import { openEntryDialog, packBadges, regionBadge } from "./entry-card";
 import { openGuideDialog } from "./guide";
 import { openUpdatesDialog } from "./updates";
@@ -50,7 +51,7 @@ export function renderHome(root: HTMLElement, store: AppStore): void {
         h(
           "p",
           {},
-          "내장 표현 60개는 지역 화자·국어 교사 검수 전 예시 데이터예요. 형식과 존중 표현을 편집 검토했으며, 실제 수업 전에는 검수된 팩으로 바꾸는 것을 권장해요.",
+          `내장 표현 ${store.builtinPack.entries.length}개는 지역 화자·국어 교사 검수 전 예시 데이터예요. 형식과 존중 표현을 편집 검토했으며, 실제 수업 전에는 검수된 팩으로 바꾸는 것을 권장해요.`,
         ),
       )
     : null;
@@ -97,7 +98,7 @@ export function renderHome(root: HTMLElement, store: AppStore): void {
         { class: "hero__stats", "aria-label": "앱 구성" },
         h("div", {}, h("dt", {}, "6"), h("dd", {}, "권역 지도")),
         h("div", {}, h("dt", {}, String(allEntries.length)), h("dd", {}, "배울 수 있는 표현")),
-        h("div", {}, h("dt", {}, "3"), h("dd", {}, "가지 놀이")),
+        h("div", {}, h("dt", {}, "5"), h("dd", {}, "가지 놀이")),
       ),
     ),
     h(
@@ -114,9 +115,14 @@ export function renderHome(root: HTMLElement, store: AppStore): void {
         ),
         createDialectMap({ mode: "hero" }),
         h(
-          "p",
-          { class: "atlas-plate__foot" },
-          "색과 무늬, 이름을 함께 보며 권역을 익혀요.",
+          "div",
+          { class: "atlas-plate__foot-wrap" },
+          h(
+            "p",
+            { class: "atlas-plate__foot" },
+            "색과 무늬, 이름을 함께 보며 권역을 익혀요.",
+          ),
+          mapDetailsButton("지도 자세히 보기", "map-details-button--atlas"),
         ),
       ),
     ),
@@ -223,35 +229,62 @@ export function renderHome(root: HTMLElement, store: AppStore): void {
     ),
   );
 
+  const reviewLabel = `${store.reviewList.length}개`;
+
   const actionStack = h(
     "div",
     { class: "action-stack", "aria-label": "더 알아보기" },
     h(
       "a",
-      { class: "action-tile", href: "#/dictionary" },
+      { class: "action-tile", href: "#/compare" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("shuffle")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "같은 뜻, 다른 지역 말"),
+        h("span", {}, "8개 묶음을 나란히 비교하고, 4문제 비교 퀴즈도 풀어 봐요."),
+      ),
+      icon("arrowRight", "icon-sm action-tile__arrow"),
+    ),
+    h(
+      "a",
+      { class: "action-tile", href: "#/review" },
       h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("book")),
-      h("span", { class: "action-tile__text" }, h("strong", {}, "말 사전"), h("span", {}, "60개 표현을 검색하고 뜻·예문·출처를 살펴봐요.")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h(
+          "strong",
+          {},
+          "다시 볼 말 ",
+          h("span", { class: "badge badge-soft", id: "home-review-count" }, reviewLabel),
+        ),
+        h("span", {}, "퀴즈에서 틀린 표현을 모아 다시 보고, 그 말로 한 문제 더 풀어요."),
+      ),
       icon("arrowRight", "icon-sm action-tile__arrow"),
     ),
     h(
       "a",
-      { class: "action-tile", href: "#/teacher?tab=print" },
-      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("printer")),
-      h("span", { class: "action-tile__text" }, h("strong", {}, "말 카드 인쇄"), h("span", {}, "A4 한 장에 4장씩, 모둠 활동 카드로 인쇄해요.")),
+      { class: "action-tile", href: "#/match" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("grid")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "짝짓기 퍼즐"),
+        h("span", {}, "지역 말과 표준어 12쌍을 뒤집어 맞춰요. 타이머 없이 횟수만 보여 줘요."),
+      ),
       icon("arrowRight", "icon-sm action-tile__arrow"),
     ),
     h(
       "a",
-      { class: "action-tile", href: "#/teacher?tab=pack" },
-      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("upload")),
-      h("span", { class: "action-tile__text" }, h("strong", {}, "지역 말 팩 가져오기 ", h("span", { class: "badge badge-soft" }, "교사")), h("span", {}, "검수한 우리 지역 말을 JSON 팩으로 더해요.")),
-      icon("arrowRight", "icon-sm action-tile__arrow"),
-    ),
-    h(
-      "button",
-      { type: "button", class: "action-tile", onClick: () => openGuideDialog() },
-      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("help")),
-      h("span", { class: "action-tile__text" }, h("strong", {}, "수업 가이드"), h("span", {}, "40분 수업 흐름과 토론 질문 5가지를 확인해요.")),
+      { class: "action-tile", href: "#/present" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("present")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "수업 발표 모드"),
+        h("span", {}, "오늘의 방언 → 지도 문제 3개 → 토론 질문·존중 약속을 큰 화면으로 함께 봐요."),
+      ),
       icon("arrowRight", "icon-sm action-tile__arrow"),
     ),
   );
@@ -266,6 +299,84 @@ export function renderHome(root: HTMLElement, store: AppStore): void {
       h("h2", { id: "explore-title" }, "오늘의 탐구를 이어 가요"),
     ),
     h("div", { class: "home-columns" }, progressCard, actionStack),
+  );
+
+  const toolStack = h(
+    "div",
+    { class: "action-stack action-stack--tools", "aria-label": "교실 도구" },
+    h(
+      "a",
+      { class: "action-tile", href: "#/teacher?tab=make" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("edit")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "교사 팩 제작 마법사 ", h("span", { class: "badge badge-soft" }, "교사")),
+        h("span", {}, "JSON 없이 표현을 넣고, 동의받은 짧은 음원을 붙여 우리 지역 말 팩을 만들어요."),
+      ),
+      icon("arrowRight", "icon-sm action-tile__arrow"),
+    ),
+    h(
+      "a",
+      { class: "action-tile", href: "#/teacher?tab=print" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("printer")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "말 카드·모둠 활동지 인쇄"),
+        h("span", {}, "A4 한 장에 4장씩 말 카드를, 6권역 진행표와 토론 기록 칸은 활동지로 인쇄해요."),
+      ),
+      icon("arrowRight", "icon-sm action-tile__arrow"),
+    ),
+    h(
+      "a",
+      { class: "action-tile", href: "#/dictionary" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("book")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "말 사전"),
+        h("span", {}, `지금 배울 수 있는 ${allEntries.length}개 표현을 검색하고 뜻·예문·출처를 살펴봐요.`),
+      ),
+      icon("arrowRight", "icon-sm action-tile__arrow"),
+    ),
+    h(
+      "a",
+      { class: "action-tile", href: "#/teacher?tab=pack" },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("upload")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "지역 말 팩 가져오기·내보내기 ", h("span", { class: "badge badge-soft" }, "교사")),
+        h("span", {}, "검수한 우리 지역 말 팩을 JSON으로 더하고, 다른 기기로 내보내요."),
+      ),
+      icon("arrowRight", "icon-sm action-tile__arrow"),
+    ),
+    h(
+      "button",
+      { type: "button", class: "action-tile", onClick: () => openGuideDialog() },
+      h("span", { class: "action-tile__icon", "aria-hidden": "true" }, icon("help")),
+      h(
+        "span",
+        { class: "action-tile__text" },
+        h("strong", {}, "수업 가이드"),
+        h("span", {}, "40분 수업 흐름, 10~15분 짧은 활동, 토론 질문 5가지와 존중 약속을 확인해요."),
+      ),
+      icon("arrowRight", "icon-sm action-tile__arrow"),
+    ),
+  );
+
+  const tools = h(
+    "section",
+    { class: "home-section", "aria-labelledby": "tools-title" },
+    h(
+      "div",
+      { class: "section-head" },
+      h("p", { class: "eyebrow" }, "교사·학급 도구"),
+      h("h2", { id: "tools-title" }, "수업 준비도 한곳에서"),
+      h("p", { class: "section-lead" }, "팩 만들기, 활동지 인쇄, 학급 운영에 필요한 도구를 모았어요. 모든 데이터는 이 기기에만 저장돼요."),
+    ),
+    toolStack,
   );
 
   const updatesStrip = h(
@@ -285,5 +396,5 @@ export function renderHome(root: HTMLElement, store: AppStore): void {
     ),
   );
 
-  root.append(h("div", { class: "page home-page" }, hero, sampleBanner, todaySection, explore, updatesStrip));
+  root.append(h("div", { class: "page home-page" }, hero, sampleBanner, todaySection, explore, tools, updatesStrip));
 }

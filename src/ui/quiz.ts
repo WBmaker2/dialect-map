@@ -14,6 +14,7 @@ import { primaryRegion } from "../domain/entries";
 import { quizModeLabel } from "../domain/quiz";
 import { focusSoon, h, icon, iconSpan } from "./dom";
 import { createDialectMap } from "./map";
+import { mapDetailsButton } from "./map-dialog";
 import { createExplanationCard } from "./explanation";
 import { createAudioSection } from "./audio-control";
 import { createEntryFacts, regionBadges } from "./entry-card";
@@ -37,6 +38,8 @@ const QUIZ_MODE_ICONS: Record<QuizMode | "mixed", "map" | "help" | "book" | "gri
 let lastExplanationFocusKey: string | null = null;
 let lastQuestionFocusKey: string | null = null;
 let lastFocusedResult: QuizResult | null = null;
+/** 도전 모드에서 사용자가 펼친 힌트. 같은 세션·문제 번호면 다시 그려도 펼친 상태를 유지한다. */
+const revealedHintKeys = new Set<string>();
 
 function isQuizModeOrMixed(value: string | null): value is QuizMode | "mixed" {
   return value === "map" || value === "meaning" || value === "example" || value === "mixed";
@@ -109,6 +112,13 @@ function renderSetup(root: HTMLElement, store: AppStore): void {
     }),
   );
 
+  const challengeCheck = h("input", {
+    type: "checkbox",
+    id: "quiz-challenge",
+    name: "challenge",
+    value: "on",
+  });
+
   const form = h(
     "form",
     {
@@ -121,7 +131,7 @@ function renderSetup(root: HTMLElement, store: AppStore): void {
         const regionValue = String(data.get("region") ?? "all");
         const mode: QuizMode | "mixed" = isQuizModeOrMixed(modeValue) ? modeValue : "mixed";
         const region: RegionId | "all" = isRegionOrAll(regionValue) ? regionValue : "all";
-        store.startQuiz({ mode, region, count: 5 });
+        store.startQuiz({ mode, region, count: 5, challenge: data.get("challenge") === "on" });
         window.scrollTo(0, 0);
       },
     },
@@ -161,13 +171,24 @@ function renderSetup(root: HTMLElement, store: AppStore): void {
       regionSelect,
     ),
     h(
+      "label",
+      { class: "check-row challenge-toggle", for: "quiz-challenge" },
+      challengeCheck,
+      h(
+        "span",
+        {},
+        h("strong", {}, "힌트 없이 도전하기"),
+        h("small", {}, "지도·예문 문제의 힌트를 처음에는 숨기고, 필요할 때 문제 카드의 ‘힌트 보기’로 열어요."),
+      ),
+    ),
+    h(
       "div",
       { class: "quiz-setup__footer" },
       h(
         "p",
         { class: "quiz-setup__note" },
         iconSpan("info", "quiz-setup__note-icon"),
-        "한 세션은 5문제예요. 타이머는 없고, 틀려도 해설을 먼저 본 뒤 말 조각을 받아요.",
+        "한 세션은 5문제예요. 타이머는 없고, 틀려도 해설을 먼저 본 뒤 말 조각을 받아요. 틀린 표현은 ‘다시 볼 말’에 모여요.",
       ),
       h(
         "button",
@@ -257,7 +278,7 @@ function renderSession(root: HTMLElement, store: AppStore, session: QuizSession)
       h(
         "div",
         { class: "quiz-top__meta" },
-        h("span", { class: "eyebrow" }, `퀴즈 · ${modeName}`),
+        h("span", { class: "eyebrow" }, `퀴즈 · ${modeName}${session.challenge ? " · 도전 모드" : ""}`),
         h("span", { class: "quiz-count", "aria-label": `${total}문제 중 ${session.index + 1}번째` }, `${session.index + 1} / ${total}`),
       ),
       h(
@@ -291,9 +312,50 @@ function renderSession(root: HTMLElement, store: AppStore, session: QuizSession)
     );
   }
   if (question.hint) {
-    promptCard.appendChild(
-      h("p", { class: "question-hint" }, iconSpan("help", "question-hint__icon"), h("span", {}, h("strong", {}, "힌트 "), question.hint)),
-    );
+    if (session.challenge && !answered) {
+      const hintKey = `${session.id}:${session.index}`;
+      let hintOpen = revealedHintKeys.has(hintKey);
+      const hintId = `question-hint-${session.index}`;
+      const hintText = h(
+        "p",
+        { id: hintId, class: "question-hint", hidden: !hintOpen },
+        iconSpan("help", "question-hint__icon"),
+        h("span", {}, h("strong", {}, "힌트 "), question.hint),
+      );
+      const hintLabel = h("span", {}, hintOpen ? "힌트 숨기기" : "힌트 보기");
+      const hintToggle = h(
+        "button",
+        {
+          type: "button",
+          class: "btn btn-secondary btn-sm hint-toggle",
+          "aria-expanded": String(hintOpen),
+          "aria-controls": hintId,
+          onClick: () => {
+            hintOpen = !hintOpen;
+            hintText.hidden = !hintOpen;
+            hintToggle.setAttribute("aria-expanded", String(hintOpen));
+            hintLabel.textContent = hintOpen ? "힌트 숨기기" : "힌트 보기";
+            if (hintOpen) revealedHintKeys.add(hintKey);
+            else revealedHintKeys.delete(hintKey);
+          },
+        },
+        iconSpan("help", "btn-icon"),
+        hintLabel,
+      );
+      promptCard.append(
+        h(
+          "div",
+          { class: "challenge-hint" },
+          h("p", { class: "challenge-hint__note" }, "도전 모드 · 먼저 스스로 생각해 보고, 필요할 때 힌트를 열어요."),
+          hintToggle,
+          hintText,
+        ),
+      );
+    } else {
+      promptCard.appendChild(
+        h("p", { class: "question-hint" }, iconSpan("help", "question-hint__icon"), h("span", {}, h("strong", {}, "힌트 "), question.hint)),
+      );
+    }
   }
   page.appendChild(promptCard);
 
@@ -432,6 +494,7 @@ function renderMapAnswer(
     { class: "map-answer", "aria-label": "지역 선택" },
     map,
     h("p", { class: "map-caption" }, MAP_NOTICE),
+    mapDetailsButton("지도 자세히 보기", "map-details-button--quiz"),
     h(
       "fieldset",
       { class: "region-picker" },
@@ -612,7 +675,7 @@ function renderResult(root: HTMLElement, store: AppStore, result: QuizResult): v
       h(
         "p",
         { class: "result-note" },
-        "맞힌 개수는 기기에 저장하지 않아요. 틀린 문제도 해설을 본 뒤 말 조각을 받았어요.",
+        "맞힌 개수는 기기에 저장하지 않아요. 틀린 문제의 표현은 ‘다시 볼 말’에 모여요.",
       ),
     ),
     toggle,
@@ -633,6 +696,14 @@ function renderResult(root: HTMLElement, store: AppStore, result: QuizResult): v
         "새 퀴즈 시작",
         icon("arrowRight", "icon-sm"),
       ),
+      store.reviewList.length > 0
+        ? h(
+            "a",
+            { class: "btn btn-secondary", href: "#/review" },
+            iconSpan("book", "btn-icon"),
+            `다시 볼 말 ${store.reviewList.length}개`,
+          )
+        : null,
       h("a", { class: "btn btn-secondary", href: "#/collection" }, iconSpan("grid", "btn-icon"), "도감 보기"),
       h("a", { class: "btn btn-ghost", href: "#/home" }, "홈으로"),
     ),

@@ -3,6 +3,7 @@ import { regionLabelList } from "../domain/regions";
 import { h, iconSpan, type Child } from "./dom";
 import { createAudioSection } from "./audio-control";
 import { createDialectMap } from "./map";
+import { mapDetailsButton } from "./map-dialog";
 import { createEntryFacts, packBadges, regionBadges } from "./entry-card";
 import { registerCleanup } from "./lifecycle";
 
@@ -70,11 +71,16 @@ export function createExplanationCard(options: ExplanationCardOptions): HTMLElem
   const regionPanel = h(
     "div",
     { class: "explanation-region-panel" },
-    h("div", { class: "explanation-region-panel__map" }, createDialectMap({
-      interactive: false,
-      correctIds: entry.acceptedRegions,
-      mode: "explain",
-    })),
+    h(
+      "div",
+      { class: "explanation-region-panel__map" },
+      createDialectMap({
+        interactive: false,
+        correctIds: entry.acceptedRegions,
+        mode: "explain",
+      }),
+      mapDetailsButton("지도 자세히 보기", "map-details-button--explain"),
+    ),
     h(
       "div",
       { class: "explanation-region-panel__text" },

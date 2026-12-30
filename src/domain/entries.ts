@@ -25,12 +25,18 @@ export const LIMITS = {
   sourceTitle: 100,
   sourcePublisher: 60,
   speakerCredit: 80,
+  maxAudioBytes: 30 * 1024,
   packTitle: 60,
   packDescription: 240,
   customEntries: 30,
   builtinEntries: 60,
   perRegion: 10,
 } as const;
+
+/** 내장 팩은 60개(권역별 10개) 또는 검수 후 확장한 120개(권역별 20개)를 받는다. */
+export const BUILTIN_PACK_SIZES = [60, 120] as const;
+/** 교사 팩에 넣을 수 있는 음원 최대 용량(바이트). */
+export const MAX_AUDIO_BYTES = LIMITS.maxAudioBytes;
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   greeting: "인사",
@@ -226,10 +232,22 @@ function validateSource(
   };
 }
 
+function base64ByteLength(base64: string): number | null {
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64) || base64.length % 4 !== 0) return null;
+  const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
+  return (base64.length / 4) * 3 - padding;
+}
+
+/**
+ * 음원 메타 검증.
+ * - 내장 팩: 번들 파일 경로(audio/dialect/...)만 허용
+ * - 교사 팩: 번들 경로 또는 30KB 이하의 data:audio/mpeg·ogg (교사가 기기에서 붙인 음원)
+ */
 function validateAudio(
   errors: string[],
   raw: unknown,
   path: string,
+  kind: "builtin" | "custom",
 ): DialectEntry["audio"] | undefined {
   if (raw === undefined || raw === null) return undefined;
   if (!isRecord(raw)) {
@@ -241,8 +259,23 @@ function validateAudio(
     errors.push(`${path}: 음원 길이는 0초보다 길고 3초 이하여야 해요.`);
   }
   const src = text(raw.src);
-  if (!/^(?:\/)?audio\/dialect\/[a-z0-9][a-z0-9_-]*\.(?:mp3|ogg)$/i.test(src)) {
-    errors.push(`${path}: 음원 경로는 audio/dialect/ 아래의 mp3 또는 ogg 파일이어야 해요.`);
+  const isBundlePath = /^(?:\/)?audio\/dialect\/[a-z0-9][a-z0-9_-]*\.(?:mp3|ogg)$/i.test(src);
+  const dataMatch = /^data:audio\/(mpeg|ogg);base64,([A-Za-z0-9+/]+={0,2})$/.exec(src);
+  if (kind === "builtin") {
+    if (!isBundlePath) {
+      errors.push(`${path}: 음원 경로는 audio/dialect/ 아래의 mp3 또는 ogg 파일이어야 해요.`);
+    }
+  } else if (!isBundlePath) {
+    if (!dataMatch) {
+      errors.push(`${path}: 음원은 audio/dialect/ 아래 파일이거나 30KB 이하의 data:audio/mpeg·ogg 형식이어야 해요.`);
+    } else {
+      const bytes = base64ByteLength(dataMatch[2] ?? "");
+      if (bytes === null) {
+        errors.push(`${path}: 음원 데이터가 올바른 base64 형식이 아니에요.`);
+      } else if (bytes > MAX_AUDIO_BYTES) {
+        errors.push(`${path}: 음원 파일은 30KB 이하여야 해요. (현재 ${Math.round(bytes / 1024)}KB)`);
+      }
+    }
   }
   const speakerCredit = validateLength(errors, "audio.speakerCredit", text(raw.speakerCredit), LIMITS.speakerCredit, {
     label: `${path} 화자 표기`,
@@ -302,6 +335,7 @@ function validateEntry(
   seenIds: Set<string>,
   seenWords: Set<string>,
   existingIds: Set<string>,
+  kind: "builtin" | "custom",
   pathPrefix: string,
 ): DialectEntry | null {
   const fallbackLabel = `${pathPrefix} ${index + 1}번 표현`;
@@ -407,7 +441,7 @@ function validateEntry(
   } else if (rawStatus !== "reviewed") {
     errors.push(`${idLabel}: reviewStatus는 reviewed여야 해요.`);
   }
-  const audio = validateAudio(errors, raw.audio, `${idLabel} audio`);
+  const audio = validateAudio(errors, raw.audio, `${idLabel} audio`, kind);
 
   if (acceptedRegions.length > 0 && word) {
     const key = `${acceptedRegions[0]}|${word.replace(/\s+/g, " ").toLowerCase()}`;
@@ -503,9 +537,10 @@ export function validateDialectPack(
     errors.push("entries: 표현 목록이 필요해요.");
     return { ok: false, errors };
   }
-  const maxEntries = kind === "builtin" ? LIMITS.builtinEntries : LIMITS.customEntries;
-  if (kind === "builtin" && rawEntries.length !== LIMITS.builtinEntries) {
-    errors.push(`내장 팩은 표현이 정확히 60개여야 해요. (현재 ${rawEntries.length}개)`);
+  const maxEntries = kind === "builtin" ? Math.max(...BUILTIN_PACK_SIZES) : LIMITS.customEntries;
+  const validBuiltinSize = (BUILTIN_PACK_SIZES as readonly number[]).includes(rawEntries.length);
+  if (kind === "builtin" && !validBuiltinSize) {
+    errors.push(`내장 팩은 표현이 60개 또는 120개여야 해요. (현재 ${rawEntries.length}개)`);
   }
   if (kind === "custom" && rawEntries.length === 0) {
     errors.push("교사 팩에는 표현이 1개 이상 있어야 해요.");
@@ -514,7 +549,7 @@ export function validateDialectPack(
     errors.push(
       kind === "custom"
         ? `교사 팩에는 표현을 ${LIMITS.customEntries}개까지 넣을 수 있어요. (현재 ${rawEntries.length}개)`
-        : `내장 팩에는 표현을 ${LIMITS.builtinEntries}개까지 넣을 수 있어요.`,
+        : `내장 팩에는 표현을 ${maxEntries}개까지 넣을 수 있어요.`,
     );
   }
 
@@ -531,16 +566,18 @@ export function validateDialectPack(
       seenIds,
       seenWords,
       kind === "custom" ? existingIds : new Set(),
+      kind,
       kind === "custom" ? "가져온 표현" : "내장 표현",
     );
     if (entry) entries.push(entry);
   });
 
-  if (kind === "builtin") {
+  if (kind === "builtin" && validBuiltinSize) {
+    const perRegion = rawEntries.length / REGION_IDS.length;
     for (const regionId of REGION_IDS) {
       const count = entries.filter((entry) => entry.acceptedRegions[0] === regionId).length;
-      if (count !== LIMITS.perRegion) {
-        errors.push(`${REGIONS[regionId].name} 권역 표현이 ${LIMITS.perRegion}개여야 해요. (현재 ${count}개)`);
+      if (count !== perRegion) {
+        errors.push(`${REGIONS[regionId].name} 권역 표현이 ${perRegion}개여야 해요. (현재 ${count}개)`);
       }
     }
   }
@@ -579,4 +616,44 @@ export function validateDialectPack(
       entries,
     },
   };
+}
+
+/**
+ * 검증 오류의 필드 이름을 교사가 읽기 쉬운 말로 바꾼다.
+ * 저장·검증 결과 자체는 바꾸지 않고 화면에 보여 줄 때만 쓴다.
+ */
+export function humanizePackError(error: string): string {
+  return error
+    .replace(/review\.reviewers\[(\d+)\]/g, "검토자 $1")
+    .replace(/acceptedRegions\[(\d+)\]/g, "주로 쓰는 지역 $1")
+    .replace(/sources\[(\d+)\]/g, "출처 $1")
+    .replace(/source\.title/g, "출처 자료명")
+    .replace(/source\.publisher/g, "출처 기관")
+    .replace(/review\.reviewedAt/g, "검토일")
+    .replace(/review\.note/g, "검토 메모")
+    .replace(/review\.reviewers/g, "검토자")
+    .replace(/acceptedRegions/g, "주로 쓰는 지역")
+    .replace(/reviewStatus/g, "검토 상태")
+    .replace(/exampleDialect/g, "지역 말 예문")
+    .replace(/exampleStandard/g, "표준어 예문")
+    .replace(/cultureNote/g, "문화 메모")
+    .replace(/publishedAt/g, "공개일")
+    .replace(/speakerCredit/g, "화자 표기")
+    .replace(/durationSec/g, "음원 길이")
+    .replace(/packId/g, "팩 ID")
+    .replace(/pack\.title/g, "팩 제목")
+    .replace(/pack\.description/g, "팩 설명")
+    .replace(/ audio 화자 표기/g, " 음원 화자 표기")
+    .replace(/ audio: /g, " 음원: ")
+    .replace(/\.word\b/g, " 지역 말")
+    .replace(/\bword\b/g, "지역 말")
+    .replace(/\bstandard\b/g, "표준어 뜻")
+    .replace(/\bhint\b/g, "힌트")
+    .replace(/\bsources\b/g, "출처")
+    .replace(/\bentries\b/g, "표현")
+    .replace(/\breviewers\b/g, "검토자")
+    .replace(/\bpublisher\b/g, "출처 기관")
+    .replace(/\bretrievedAt\b/g, "확인일")
+    .replace(/\burl\b/g, "주소")
+    .replace(/검토자: 검토자 역할/g, "검토자: 역할");
 }

@@ -1,4 +1,13 @@
-export type RouteName = "home" | "quiz" | "dictionary" | "collection" | "teacher";
+export type RouteName =
+  | "home"
+  | "quiz"
+  | "dictionary"
+  | "collection"
+  | "compare"
+  | "review"
+  | "match"
+  | "present"
+  | "teacher";
 
 export type Route = {
   name: RouteName;
@@ -6,7 +15,17 @@ export type Route = {
   raw: string;
 };
 
-const ROUTE_NAMES: RouteName[] = ["home", "quiz", "dictionary", "collection", "teacher"];
+const ROUTE_NAMES: RouteName[] = [
+  "home",
+  "quiz",
+  "dictionary",
+  "collection",
+  "compare",
+  "review",
+  "match",
+  "present",
+  "teacher",
+];
 
 export function parseRoute(hash: string): Route {
   const raw = hash && hash.startsWith("#") ? hash : `#${hash || "/home"}`;

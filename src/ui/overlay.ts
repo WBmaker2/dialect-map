@@ -199,6 +199,55 @@ export function showToast(message: string, tone: "ok" | "info" = "ok"): void {
   }, 3600);
 }
 
+/**
+ * 새 서비스 워커가 기다릴 때 띄우는 업데이트 안내.
+ * 사용자가 ‘새로고침’을 누를 때만 새 버전을 활성화한다(자동 새로고침 없음).
+ */
+export function showUpdateToast(onRefresh: () => void): void {
+  const root = toastRoot();
+  if (root.querySelector(".toast--update")) return;
+  let requested = false;
+  const action = h(
+    "button",
+    {
+      type: "button",
+      class: "btn btn-primary btn-sm toast__action",
+      onClick: () => {
+        if (requested) return;
+        requested = true;
+        action.disabled = true;
+        action.textContent = "새 버전 준비 중…";
+        onRefresh();
+      },
+    },
+    "새로고침",
+  );
+  const dismiss = h(
+    "button",
+    {
+      type: "button",
+      class: "icon-btn toast__dismiss",
+      "aria-label": "새 버전 안내 닫기",
+      onClick: () => toast.remove(),
+    },
+    icon("close"),
+  );
+  const toast = h(
+    "div",
+    { class: "toast toast--update", role: "status" },
+    iconSpan("refresh", "toast__icon"),
+    h(
+      "div",
+      { class: "toast__content" },
+      h("strong", {}, "새 버전이 준비됐어요."),
+      h("span", {}, "새로고침하면 최신 기능을 쓸 수 있어요."),
+    ),
+    action,
+    dismiss,
+  );
+  root.appendChild(toast);
+}
+
 export function isOverlayOpen(): boolean {
   return openEntries.size > 0;
 }

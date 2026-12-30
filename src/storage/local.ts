@@ -1,5 +1,5 @@
 import {
-  DEFAULT_SETTINGS,
+  sanitizeSettings,
   type DialectPack,
   type QuizSession,
   type Settings,
@@ -8,8 +8,11 @@ import { normalizeCollection } from "../domain/collection";
 import { validateDialectPack } from "../domain/entries";
 import { isQuizSession } from "../domain/quiz";
 
+export { sanitizeSettings };
+
 export const STORAGE_KEYS = {
   collection: "dialect-map:v1:collection",
+  review: "dialect-map:v1:review",
   settings: "dialect-map:v1:settings",
   customPacks: "dialect-map:v1:customPacks",
   session: "dialect-map:v1:session",
@@ -74,22 +77,6 @@ export function removeKey(key: string, storage?: StorageLike | null): void {
   }
 }
 
-export function sanitizeSettings(raw: unknown): Settings {
-  const source = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
-  return {
-    fontSize: source.fontSize === "lg" ? "lg" : "md",
-    theme: source.theme === "dark" ? "dark" : "light",
-    reducedMotion:
-      typeof source.reducedMotion === "boolean"
-        ? source.reducedMotion
-        : DEFAULT_SETTINGS.reducedMotion,
-    showReviewInfo:
-      typeof source.showReviewInfo === "boolean"
-        ? source.showReviewInfo
-        : DEFAULT_SETTINGS.showReviewInfo,
-  };
-}
-
 export function loadSettings(storage?: StorageLike | null): Settings {
   return sanitizeSettings(readJson<unknown>(STORAGE_KEYS.settings, null, storage));
 }
@@ -104,6 +91,14 @@ export function loadCollection(storage?: StorageLike | null): string[] {
 
 export function saveCollection(collection: string[], storage?: StorageLike | null): boolean {
   return writeJson(STORAGE_KEYS.collection, [...new Set(collection)], storage);
+}
+
+export function loadReviewList(storage?: StorageLike | null): string[] {
+  return normalizeCollection(readJson<unknown>(STORAGE_KEYS.review, [], storage));
+}
+
+export function saveReviewList(reviewList: string[], storage?: StorageLike | null): boolean {
+  return writeJson(STORAGE_KEYS.review, [...new Set(reviewList)], storage);
 }
 
 /**
@@ -160,6 +155,7 @@ export function clearAllLocal(
   session: StorageLike | null = getSession(),
 ): void {
   removeKey(STORAGE_KEYS.collection, local);
+  removeKey(STORAGE_KEYS.review, local);
   removeKey(STORAGE_KEYS.settings, local);
   removeKey(STORAGE_KEYS.customPacks, local);
   clearSession(session);

@@ -118,6 +118,13 @@ export type IconName =
   | "arrowLeft"
   | "external"
   | "file"
+  | "edit"
+  | "plus"
+  | "refresh"
+  | "shuffle"
+  | "present"
+  | "zoomIn"
+  | "zoomOut"
   | "download"
   | "upload"
   | "trash"
@@ -155,6 +162,13 @@ const ICONS: Record<IconName, string[]> = {
   arrowLeft: ["M19 12H5", "m11 6-6 6 6 6"],
   external: ["M14 4h6v6", "M20 4 10 14", "M18 13v6H5V6h6"],
   file: ["M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z", "M14 3v5h5"],
+  edit: ["M4 20h4L19 9l-4-4L4 16Z", "m13 7 4 4"],
+  plus: ["M12 5v14", "M5 12h14"],
+  refresh: ["M20 11a8 8 0 0 0-14.9-3", "M4 4v4h4", "M4 13a8 8 0 0 0 14.9 3", "M20 20v-4h-4"],
+  shuffle: ["M3 7h3c5 0 7 10 12 10h3", "M3 17h3c2 0 3-1 4-2.5", "M14 9.5C15 8 16 7 18 7h3", "m18 4 3 3-3 3", "m18 14 3 3-3 3"],
+  present: ["M3 4h18v12H3z", "M12 16v4", "M8 20h8", "m9 9 3-3 3 3"],
+  zoomIn: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m20 20-4-4", "M11 8v6", "M8 11h6"],
+  zoomOut: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z", "m20 20-4-4", "M8 11h6"],
   download: ["M12 3v12", "m7 10 5 5 5-5", "M5 21h14"],
   upload: ["M12 21V9", "m7 14 5-5 5 5", "M5 3h14"],
   trash: ["M4 7h16", "M9 7V4h6v3", "m6 7 1 13h10l1-13", "M10 11v5", "M14 11v5"],
