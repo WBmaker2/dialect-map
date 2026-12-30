@@ -1,0 +1,85 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate content, run unit tests, and build
+        run: npm run check
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Smoke test deployed Pages site
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          BASE="${PAGE_URL%/}/"
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if curl -fsS "$BASE" -o /tmp/index.html \
+              && grep -q "방언 지도 — 말의 고향 찾기" /tmp/index.html \
+              && grep -q "Content-Security-Policy" /tmp/index.html \
+              && curl -fsS "${BASE}sw.js" -o /tmp/sw.js \
+              && grep -q "dialect-map-precache-" /tmp/sw.js \
+              && curl -fsS "${BASE}manifest.webmanifest" -o /tmp/manifest.json \
+              && grep -q "방언 지도" /tmp/manifest.json \
+              && curl -fsS "${BASE}examples/custom-pack-example.json" -o /tmp/example.json \
+              && grep -q "dialect-pack" /tmp/example.json \
+              && ASSET="$(grep -o 'assets/index-[^"]*\.js' /tmp/index.html | head -1)" \
+              && test -n "$ASSET" \
+              && curl -fsS "${BASE}${ASSET}" -o /tmp/app.js; then
+              echo "Smoke test passed: $BASE"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Smoke test failed: $BASE"
+          exit 1

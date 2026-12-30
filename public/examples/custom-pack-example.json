@@ -1,0 +1,68 @@
+{
+  "format": "dialect-pack",
+  "version": 1,
+  "packId": "custom-example-pack",
+  "title": "[예시] 우리 반 지역 말 팩",
+  "description": "교사 팩 JSON 형식을 확인하기 위한 예시입니다. 실제 수업에 쓰기 전에 출처와 검수 정보를 꼭 확인해 주세요.",
+  "isSample": true,
+  "publishedAt": "2026-12-30",
+  "sources": [
+    {
+      "id": "src-example-dict",
+      "title": "우리말샘",
+      "publisher": "국립국어원",
+      "url": "https://opendict.korean.go.kr",
+      "retrievedAt": "2026-12-30"
+    }
+  ],
+  "entries": [
+    {
+      "id": "custom-example-01",
+      "word": "그래이",
+      "standard": "그래",
+      "exampleDialect": "그래이, 함께 가자.",
+      "exampleStandard": "그래, 함께 가자.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "daily",
+      "cultureNote": "상대의 말을 받아들이며 대답할 때 쓰는 강원 지역 표현이에요.",
+      "hint": "상대의 말을 받아들일 때 쓰는 짧은 대답이에요.",
+      "sources": [
+        "src-example-dict"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 팩 형식 확인"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식 예시입니다. 실제 사용 전 지역 화자·국어 교사의 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "custom-example-02",
+      "word": "그려",
+      "standard": "그래",
+      "exampleDialect": "그려, 내일 다시 만나.",
+      "exampleStandard": "그래, 내일 다시 만나.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "daily",
+      "cultureNote": "상대의 말을 편하게 받아들이는 충청 지역 표현이에요.",
+      "hint": "상대의 말을 편하게 받아들일 때 쓰는 대답이에요.",
+      "sources": [
+        "src-example-dict"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 팩 형식 확인"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식 예시입니다. 실제 사용 전 지역 화자·국어 교사의 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    }
+  ]
+}

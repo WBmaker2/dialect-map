@@ -1,0 +1,1558 @@
+{
+  "format": "dialect-pack",
+  "version": 1,
+  "packId": "kr-dialect-sample-2026",
+  "title": "방언 지도 예시 팩",
+  "description": "지역 말 학습용 예시 데이터 60개입니다. 형식과 존중 표현을 편집 검토했으며, 실제 수업 전 지역 화자와 국어 교사의 검수가 필요합니다.",
+  "isSample": true,
+  "publishedAt": "2026-12-30",
+  "sources": [
+    {
+      "id": "src-opendict",
+      "title": "우리말샘",
+      "publisher": "국립국어원",
+      "url": "https://opendict.korean.go.kr",
+      "retrievedAt": "2026-12-30"
+    },
+    {
+      "id": "src-stdict",
+      "title": "표준국어대사전",
+      "publisher": "국립국어원",
+      "url": "https://stdict.korean.go.kr",
+      "retrievedAt": "2026-12-30"
+    },
+    {
+      "id": "src-encyclopedia",
+      "title": "한국민족문화대백과사전 — 지역 방언 항목",
+      "publisher": "한국학중앙연구원",
+      "url": "https://encykorea.aks.ac.kr",
+      "retrievedAt": "2026-12-30"
+    },
+    {
+      "id": "src-edu",
+      "title": "지역 방언 교육 자료",
+      "publisher": "한국학중앙연구원 디지털인문학교육",
+      "url": "https://dh.aks.ac.kr/~dh_edu/wiki/",
+      "retrievedAt": "2026-12-30"
+    },
+    {
+      "id": "src-korean",
+      "title": "국립국어원 누리집",
+      "publisher": "국립국어원",
+      "url": "https://www.korean.go.kr",
+      "retrievedAt": "2026-12-30"
+    }
+  ],
+  "entries": [
+    {
+      "id": "gyeongsang-01",
+      "word": "머하노?",
+      "standard": "뭐 하니?",
+      "exampleDialect": "지금 머하노?",
+      "exampleStandard": "지금 뭐 하니?",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "action",
+      "cultureNote": "무엇을 하고 있는지 물을 때 쓰는 경상 지역의 대표적인 표현이에요. 가까운 사이에서 자주 들을 수 있어요.",
+      "hint": "친구가 무엇을 하는지 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-02",
+      "word": "얼마카노?",
+      "standard": "얼마입니까?",
+      "exampleDialect": "이거 얼마카노?",
+      "exampleStandard": "이거 얼마입니까?",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "daily",
+      "cultureNote": "시장이나 가게에서 물건 값을 물을 때 자주 쓰는 경상 지역 표현이에요. 끝의 '-카노'가 질문의 느낌을 살려 줘요.",
+      "hint": "물건 값을 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-03",
+      "word": "밥 뭇나?",
+      "standard": "밥 먹었니?",
+      "exampleDialect": "오늘 밥 뭇나?",
+      "exampleStandard": "오늘 밥 먹었니?",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "greeting",
+      "cultureNote": "가까운 사람을 만나면 안부 대신 건네는 인사로도 쓰여요. '먹다'를 '묵다'나 '뭇다'로 말하는 결이 담겨 있어요.",
+      "hint": "가까운 사람에게 안부를 물을 때 쓰는 인사말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-04",
+      "word": "알겠심더",
+      "standard": "알겠습니다",
+      "exampleDialect": "알겠심더, 내일 다시 뵙겠심더.",
+      "exampleStandard": "알겠습니다, 내일 다시 뵙겠습니다.",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "greeting",
+      "cultureNote": "'-심더'는 '습니다'에 해당하는 경상 지역의 높임 말끝이에요. 윗사람이나 손님에게 공손하게 대답할 때 써요.",
+      "hint": "윗사람에게 대답할 때 쓰는 높임 표현이에요.",
+      "sources": [
+        "src-opendict",
+        "src-korean"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-05",
+      "word": "카이",
+      "standard": "같이",
+      "exampleDialect": "우리 카이 가자.",
+      "exampleStandard": "우리 같이 가자.",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "daily",
+      "cultureNote": "'같이'가 '카이'로 들리는 경상 지역 표현이에요. 친구끼리 함께 무언가를 하자고 할 때 자주 써요.",
+      "hint": "둘 이상이 함께 움직일 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-06",
+      "word": "그라모",
+      "standard": "그러면",
+      "exampleDialect": "그라모 내일 만나자.",
+      "exampleStandard": "그러면 내일 만나자.",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "daily",
+      "cultureNote": "'그러면'을 줄여 이어 말하는 경상 지역 표현이에요. 대화를 자연스럽게 다음 장면으로 넘길 때 써요.",
+      "hint": "앞의 이야기를 이어 다음 이야기를 꺼낼 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-07",
+      "word": "단디",
+      "standard": "단단히",
+      "exampleDialect": "가방을 단디 챙겨라.",
+      "exampleStandard": "가방을 단단히 챙겨라.",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "action",
+      "cultureNote": "'제대로', '꼼꼼히'의 뜻으로도 자주 쓰여요. 챙기거나 준비할 때 조심하라는 마음을 담아 건네는 말이에요.",
+      "hint": "무엇을 제대로, 꼼꼼하게 하라고 할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-08",
+      "word": "억수로",
+      "standard": "매우",
+      "exampleDialect": "오늘 억수로 덥다.",
+      "exampleStandard": "오늘 매우 덥다.",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "exclamation",
+      "cultureNote": "날씨나 기분, 정도가 아주 심할 때 쓰는 표현이에요. '억수로 반갑다'처럼 반가운 마음을 강조할 때도 써요.",
+      "hint": "정도가 아주 심할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-09",
+      "word": "정구지",
+      "standard": "부추",
+      "exampleDialect": "정구지로 맛있는 전을 부쳤다.",
+      "exampleStandard": "부추로 맛있는 전을 부쳤다.",
+      "acceptedRegions": [
+        "gyeongsang"
+      ],
+      "category": "food",
+      "cultureNote": "부추를 가리키는 경상 지역 표현이에요. 정구지전처럼 밥상에 올라가는 익숙한 재료로 쓰여요.",
+      "hint": "초록색 잎을 잘라 전으로 부쳐 먹는 채소예요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gyeongsang-10",
+      "word": "무시",
+      "standard": "무",
+      "exampleDialect": "무시로 깍두기를 담갔다.",
+      "exampleStandard": "무로 깍두기를 담갔다.",
+      "acceptedRegions": [
+        "gyeongsang",
+        "jeolla"
+      ],
+      "category": "food",
+      "cultureNote": "무를 가리키는 표현으로 경상과 전라 지역에서 두루 들을 수 있어요. 겨울 김장철에 특히 자주 만나는 말이에요.",
+      "hint": "김치나 국의 재료로 자주 쓰는 뿌리채소예요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-01",
+      "word": "머시당가?",
+      "standard": "무엇입니까?",
+      "exampleDialect": "이게 머시당가?",
+      "exampleStandard": "이게 무엇입니까?",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "daily",
+      "cultureNote": "무엇인지 물을 때 쓰는 전라 지역 표현이에요. '-당가'라는 말끝이 부드러운 질문의 느낌을 만들어요.",
+      "hint": "궁금한 것을 정중하게 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-02",
+      "word": "이리 오소",
+      "standard": "이리 오세요",
+      "exampleDialect": "손님, 이리 오소.",
+      "exampleStandard": "손님, 이리 오세요.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "greeting",
+      "cultureNote": "손님을 반갑게 맞이하며 안쪽으로 권하는 전라 지역 표현이에요. '-소'가 정중함과 친근함을 함께 담아요.",
+      "hint": "손님을 안쪽으로 반갑게 맞이할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-03",
+      "word": "그라제",
+      "standard": "그렇지",
+      "exampleDialect": "그라제, 그렇게 하자.",
+      "exampleStandard": "그렇지, 그렇게 하자.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "daily",
+      "cultureNote": "상대의 말에 동의하거나 맞장구칠 때 쓰는 전라 지역 표현이에요. '그렇지'와 같은 뜻으로 편하게 주고받아요.",
+      "hint": "상대의 말에 맞장구칠 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-04",
+      "word": "오매",
+      "standard": "어머",
+      "exampleDialect": "오매, 깜짝이야.",
+      "exampleStandard": "어머, 깜짝이야.",
+      "acceptedRegions": [
+        "jeolla",
+        "gyeongsang"
+      ],
+      "category": "exclamation",
+      "cultureNote": "전라와 경상 지역에서 놀라거나 감탄할 때 자연스럽게 나오는 표현이에요. 반가운 일에 쓰이기도 해요.",
+      "hint": "뜻밖의 일에 놀라거나 감탄할 때 나오는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-05",
+      "word": "여그",
+      "standard": "여기",
+      "exampleDialect": "여그에 앉아라.",
+      "exampleStandard": "여기에 앉아라.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "daily",
+      "cultureNote": "말하는 사람 가까이를 가리키는 전라 지역 표현이에요. '여그'와 '거그'를 짝지어 기억하면 쉬워요.",
+      "hint": "말하는 사람 가까이 있는 곳을 가리키는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-06",
+      "word": "어무니",
+      "standard": "어머니",
+      "exampleDialect": "어무니, 다녀오겠습니다.",
+      "exampleStandard": "어머니, 다녀오겠습니다.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "family",
+      "cultureNote": "어머니를 다정하게 부르는 전라 지역 표현이에요. 집을 나서며 인사할 때처럼 가까운 사이에서 써요.",
+      "hint": "가족 중 어머니를 부르는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-07",
+      "word": "할매",
+      "standard": "할머니",
+      "exampleDialect": "할매, 오래오래 사세요.",
+      "exampleStandard": "할머니, 오래오래 사세요.",
+      "acceptedRegions": [
+        "jeolla",
+        "gyeongsang"
+      ],
+      "category": "family",
+      "cultureNote": "할머니를 친근하게 부르는 표현으로 전라와 경상 지역에서 자주 들을 수 있어요. 손주가 어르신께 건네는 정이 담겨 있어요.",
+      "hint": "가족 중 할머니를 다정하게 부르는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-08",
+      "word": "갱이",
+      "standard": "장아찌",
+      "exampleDialect": "무 갱이를 담갔다.",
+      "exampleStandard": "무 장아찌를 담갔다.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "food",
+      "cultureNote": "채소를 절여 만든 장아찌를 가리키는 전라 지역 표현이에요. 밥상에 곁들이는 오래 두고 먹는 반찬이에요.",
+      "hint": "채소를 간장이나 양념에 오래 절여 만든 반찬이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-09",
+      "word": "왕",
+      "standard": "아주",
+      "exampleDialect": "이 배 왕 크다.",
+      "exampleStandard": "이 배 아주 크다.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "exclamation",
+      "cultureNote": "크기나 정도가 아주 심하다는 뜻을 강조하는 전라 지역 표현이에요. 짧게 던져 말의 느낌을 살려요.",
+      "hint": "정도가 아주 많거나 크다는 뜻을 강조할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeolla-10",
+      "word": "꺼정",
+      "standard": "까지",
+      "exampleDialect": "여그꺼정 같이 걸어가자.",
+      "exampleStandard": "여기까지 같이 걸어가자.",
+      "acceptedRegions": [
+        "jeolla"
+      ],
+      "category": "daily",
+      "cultureNote": "어떤 범위의 끝을 나타내는 전라 지역 표현이에요. '여그꺼정'처럼 장소를 뜻하는 말 뒤에 붙여 써요.",
+      "hint": "어떤 곳이나 때가 끝나는 지점을 나타내는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-01",
+      "word": "그려",
+      "standard": "그래",
+      "exampleDialect": "그려, 알았어.",
+      "exampleStandard": "그래, 알았어.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "daily",
+      "cultureNote": "상대의 말을 편하게 받아들이는 충청 지역 표현이에요. 짧게 '그려' 하고 대답하면 대화가 한결 부드러워져요.",
+      "hint": "상대의 말을 받아들일 때 쓰는 짧은 대답이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-02",
+      "word": "기여",
+      "standard": "맞아",
+      "exampleDialect": "기여, 바로 그거여.",
+      "exampleStandard": "맞아, 바로 그거야.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "daily",
+      "cultureNote": "'그것이야'가 줄어든 충청 지역 표현으로, 상대의 말에 맞장구칠 때 써요. 충남 일부 지역에서 특히 자주 들려요.",
+      "hint": "상대의 말이 옳다고 맞장구칠 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-03",
+      "word": "어디 가유?",
+      "standard": "어디 가요?",
+      "exampleDialect": "지금 어디 가유?",
+      "exampleStandard": "지금 어디 가요?",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "greeting",
+      "cultureNote": "'-유'를 붙여 공손하게 묻는 충청 지역 표현이에요. 길에서 마주친 이웃에게 가볍게 건네는 인사로도 쓰여요.",
+      "hint": "길에서 만난 사람에게 어디로 가는지 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-04",
+      "word": "밥 먹었슈?",
+      "standard": "밥 먹었어요?",
+      "exampleDialect": "아침 밥 먹었슈?",
+      "exampleStandard": "아침 밥 먹었어요?",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "greeting",
+      "cultureNote": "식사 여부로 안부를 묻는 충청 지역 표현이에요. '-슈'가 친근하면서도 예의를 갖춘 느낌을 줘요.",
+      "hint": "식사를 했는지 안부를 물을 때 쓰는 인사말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-05",
+      "word": "고마워유",
+      "standard": "고마워요",
+      "exampleDialect": "도와줘서 고마워유.",
+      "exampleStandard": "도와줘서 고마워요.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "greeting",
+      "cultureNote": "고마운 마음을 공손하게 전하는 충청 지역 표현이에요. '-유'를 붙이면 한결 부드럽게 들려요.",
+      "hint": "도움을 받고 고마운 마음을 전할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-06",
+      "word": "누구시유?",
+      "standard": "누구세요?",
+      "exampleDialect": "문 앞에 누구시유?",
+      "exampleStandard": "문 앞에 누구세요?",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "greeting",
+      "cultureNote": "방문한 사람이 누구인지 공손하게 묻는 충청 지역 표현이에요. '-시유'가 높임의 느낌을 담아요.",
+      "hint": "문을 두드리는 사람이 누구인지 공손하게 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-07",
+      "word": "뭐여",
+      "standard": "뭐야",
+      "exampleDialect": "이게 뭐여?",
+      "exampleStandard": "이게 뭐야?",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "daily",
+      "cultureNote": "무엇인지 물을 때 쓰는 충청 지역 표현이에요. 친구나 가까운 사람에게 짧고 편하게 묻는 말이에요.",
+      "hint": "궁금한 것이 무엇인지 가깝게 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-08",
+      "word": "올갱이",
+      "standard": "다슬기",
+      "exampleDialect": "올갱이국을 맛있게 먹었다.",
+      "exampleStandard": "다슬기국을 맛있게 먹었다.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "food",
+      "cultureNote": "냇물에서 나는 다슬기를 가리키는 충청 지역 표현이에요. 여름철 보양 음식인 올갱이국으로 자주 만나요.",
+      "hint": "깨끗한 냇물에 사는 작은 고둥이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-09",
+      "word": "호랭이",
+      "standard": "호랑이",
+      "exampleDialect": "옛날 이야기에 호랭이가 나온다.",
+      "exampleStandard": "옛날 이야기에 호랑이가 나온다.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "nature",
+      "cultureNote": "호랑이를 가리키는 충청 지역 표현이에요. 옛날이야기 속 산짐승을 떠올릴 때 즐겨 쓰여요.",
+      "hint": "옛날이야기에 자주 나오는 힘센 산짐승이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "chungcheong-10",
+      "word": "아유",
+      "standard": "아이고",
+      "exampleDialect": "아유, 깜짝이야.",
+      "exampleStandard": "아이고, 깜짝이야.",
+      "acceptedRegions": [
+        "chungcheong"
+      ],
+      "category": "exclamation",
+      "cultureNote": "놀람이나 어려운 마음을 표현할 때 쓰는 충청 지역 표현이에요. '아유, 힘들어'처럼 가볍게 한숨을 담기도 해요.",
+      "hint": "놀라거나 힘들 때 저절로 나오는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-01",
+      "word": "그래이",
+      "standard": "그래",
+      "exampleDialect": "그래이, 잘 알겠다.",
+      "exampleStandard": "그래, 잘 알겠다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "daily",
+      "cultureNote": "상대의 말을 받아들이는 강원 지역 표현이에요. '그래'에 '-이'를 붙여 말끝을 부드럽게 늘인 느낌이에요.",
+      "hint": "상대의 말을 받아들일 때 쓰는 대답이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-02",
+      "word": "어여",
+      "standard": "어서",
+      "exampleDialect": "어여 방에 들어가라.",
+      "exampleStandard": "어서 방에 들어가라.",
+      "acceptedRegions": [
+        "gangwon",
+        "chungcheong"
+      ],
+      "category": "daily",
+      "cultureNote": "'어서'를 줄여 말하는 강원·충청 지역 표현이에요. 손님을 방으로 안내하거나 일을 재촉할 때 써요.",
+      "hint": "빨리 무언가를 하라고 재촉할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-03",
+      "word": "감재",
+      "standard": "감자",
+      "exampleDialect": "감재를 삶아서 먹었다.",
+      "exampleStandard": "감자를 삶아서 먹었다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "food",
+      "cultureNote": "감자를 가리키는 강원 지역 표현이에요. 산간 지역 밭에서 나는 감자로 만든 음식이 많아 자주 쓰여요.",
+      "hint": "흙 속에서 자라는 둥근 먹거리예요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-04",
+      "word": "강냉이",
+      "standard": "옥수수",
+      "exampleDialect": "강냉이를 쪄서 먹었다.",
+      "exampleStandard": "옥수수를 쪄서 먹었다.",
+      "acceptedRegions": [
+        "gangwon",
+        "chungcheong"
+      ],
+      "category": "food",
+      "cultureNote": "옥수수를 가리키는 강원·충청 지역 표현이에요. 여름철 간식으로 쪄 먹거나 밥에 넣어 먹는 곡식이에요.",
+      "hint": "알갱이가 노랗게 박힌 여름철 곡식이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-05",
+      "word": "마카",
+      "standard": "모두",
+      "exampleDialect": "친구들이 마카 모였다.",
+      "exampleStandard": "친구들이 모두 모였다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "daily",
+      "cultureNote": "여럿을 하나도 빠짐없이 이르는 강원 지역 표현이에요. '마카 가자'처럼 가볍게 모두를 부를 때 써요.",
+      "hint": "여러 사람이나 사물을 하나도 빠짐없이 이르는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-06",
+      "word": "날래",
+      "standard": "빨리",
+      "exampleDialect": "날래 뛰어가라.",
+      "exampleStandard": "빨리 뛰어가라.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "action",
+      "cultureNote": "빠르게 움직이기를 바라는 강원 지역 표현이에요. '날래날래'처럼 거듭 말하면 재촉하는 느낌이 살아나요.",
+      "hint": "움직임이 빠르기를 바랄 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-07",
+      "word": "뜨데기",
+      "standard": "수제비국",
+      "exampleDialect": "뜨데기 한 그릇을 먹었다.",
+      "exampleStandard": "수제비국 한 그릇을 먹었다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "food",
+      "cultureNote": "수제비를 넣어 끓인 국을 가리키는 강원 지역 표현이에요. 쌀쌀한 날 따뜻하게 한 그릇 먹는 음식이에요.",
+      "hint": "밀가루 반죽을 떼어 넣어 끓인 따뜻한 국이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-08",
+      "word": "메루치",
+      "standard": "멸치",
+      "exampleDialect": "메루치를 바삭하게 볶았다.",
+      "exampleStandard": "멸치를 바삭하게 볶았다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "food",
+      "cultureNote": "멸치를 가리키는 강원 지역 표현이에요. 바삭하게 볶아 밑반찬으로 먹는 작은 바닷물고기예요.",
+      "hint": "작고 길쭉한 바닷물고기로, 볶아서 반찬으로 먹어요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-09",
+      "word": "마마꾸",
+      "standard": "민들레",
+      "exampleDialect": "봄 들판에 마마꾸가 폈다.",
+      "exampleStandard": "봄 들판에 민들레가 폈다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "nature",
+      "cultureNote": "민들레를 가리키는 강원 지역 표현이에요. 봄이 되면 들판과 길가에서 노란 꽃으로 쉽게 만나요.",
+      "hint": "봄 들판에서 노란 꽃이 피는 들풀이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "gangwon-10",
+      "word": "낭구",
+      "standard": "나무",
+      "exampleDialect": "산에 낭구가 많다.",
+      "exampleStandard": "산에 나무가 많다.",
+      "acceptedRegions": [
+        "gangwon"
+      ],
+      "category": "nature",
+      "cultureNote": "나무를 가리키는 강원 지역 표현이에요. 산이 많은 강원 지역에서 숲과 나무를 이야기할 때 자주 들려요.",
+      "hint": "산과 들에 뿌리를 내리고 자라는 큰 식물이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-01",
+      "word": "그러게",
+      "standard": "그렇지",
+      "exampleDialect": "그러게, 내 말이 맞잖아.",
+      "exampleStandard": "그렇지, 내 말이 맞잖아.",
+      "acceptedRegions": [
+        "capital",
+        "chungcheong",
+        "gangwon"
+      ],
+      "category": "daily",
+      "cultureNote": "상대의 말에 '바로 그렇다'고 맞장구칠 때 쓰는 표현이에요. 수도권을 비롯한 여러 지역에서 두루 써요.",
+      "hint": "상대의 말에 동의하며 맞장구칠 때 쓰는 말이에요.",
+      "sources": [
+        "src-stdict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-02",
+      "word": "구녁",
+      "standard": "구멍",
+      "exampleDialect": "벽에 작은 구녁이 났다.",
+      "exampleStandard": "벽에 작은 구멍이 났다.",
+      "acceptedRegions": [
+        "capital",
+        "chungcheong"
+      ],
+      "category": "daily",
+      "cultureNote": "구멍을 가리키는 수도권·충청 지역 표현이에요. 표준어와 가까워 지역 구분이 어려운 생활 표현이에요.",
+      "hint": "뚫려 있거나 비어 있는 작은 자리예요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-03",
+      "word": "채미",
+      "standard": "참외",
+      "exampleDialect": "여름 채미가 달다.",
+      "exampleStandard": "여름 참외가 달다.",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "food",
+      "cultureNote": "참외를 가리키는 수도권 지역 표현이에요. 여름철 시장에서 달콤한 냄새로 유명한 열매예요.",
+      "hint": "여름철에 노랗게 익어 달콤한 열매예요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-04",
+      "word": "노느다",
+      "standard": "나누다",
+      "exampleDialect": "친구와 간식을 노느다.",
+      "exampleStandard": "친구와 간식을 나누다.",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "action",
+      "cultureNote": "나누는 일을 이르는 수도권 지역 표현이에요. 간식이나 물건을 함께 나눌 때 편하게 쓰는 말이에요.",
+      "hint": "여럿이 무엇을 함께 갖거나 몫을 갈라 가질 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-05",
+      "word": "삼춘",
+      "standard": "삼촌",
+      "exampleDialect": "삼춘, 오랜만이에요.",
+      "exampleStandard": "삼촌, 오랜만이에요.",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "family",
+      "cultureNote": "삼촌을 정답게 부르는 수도권 지역 표현이에요. 표준어 '삼촌'을 말할 때 자연스럽게 '삼춘'처럼 들리기도 해요.",
+      "hint": "부모의 형제나 가까운 친척 어른을 부르는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-06",
+      "word": "뭐 먹을 거?",
+      "standard": "뭐 먹을 거야?",
+      "exampleDialect": "오늘 점심 뭐 먹을 거?",
+      "exampleStandard": "오늘 점심 뭐 먹을 거야?",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "daily",
+      "cultureNote": "수원과 경기 남부에서 자주 듣는 말끝이에요. 표준어와 가까워 지역 구분이 어려운 수도권 표현이에요.",
+      "hint": "무엇을 먹을지 가볍게 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-encyclopedia",
+        "src-korean"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-07",
+      "word": "먹구",
+      "standard": "먹고",
+      "exampleDialect": "아침 먹구 학교에 갔다.",
+      "exampleStandard": "아침 먹고 학교에 갔다.",
+      "acceptedRegions": [
+        "capital",
+        "gangwon",
+        "chungcheong"
+      ],
+      "category": "action",
+      "cultureNote": "'먹고'를 편하게 줄여 말하는 수도권·강원·충청 지역 표현이에요. 일상 대화에서 자주 들려요.",
+      "hint": "먹은 뒤에 이어지는 일을 말할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-08",
+      "word": "쇵편",
+      "standard": "송편",
+      "exampleDialect": "추석에 쇵편을 빚었다.",
+      "exampleStandard": "추석에 송편을 빚었다.",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "food",
+      "cultureNote": "송편을 가리키는 수도권 지역 표현이에요. 추석에 가족이 둘러앉아 함께 빚는 명절 떡이에요.",
+      "hint": "추석에 쌀가루 반죽에 소를 넣어 찌는 떡이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-09",
+      "word": "바른손",
+      "standard": "오른손",
+      "exampleDialect": "바른손을 들어 보세요.",
+      "exampleStandard": "오른손을 들어 보세요.",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "daily",
+      "cultureNote": "오른손을 가리키는 수도권 지역 표현이에요. 표준어와 가까워 지역 구분이 어려운 생활 표현이에요.",
+      "hint": "왼손의 반대쪽 손이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "capital-10",
+      "word": "베",
+      "standard": "벼",
+      "exampleDialect": "가을에 베를 거둔다.",
+      "exampleStandard": "가을에 벼를 거둔다.",
+      "acceptedRegions": [
+        "capital"
+      ],
+      "category": "nature",
+      "cultureNote": "벼를 가리키는 수도권 지역 표현이에요. 경기도의 너른 들판에서 가을에 익어 가는 곡식이에요.",
+      "hint": "가을에 황금빛으로 익어 밥이 되는 곡식이에요.",
+      "sources": [
+        "src-opendict",
+        "src-encyclopedia"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-01",
+      "word": "혼저 옵서예",
+      "standard": "먼저 오세요",
+      "exampleDialect": "어서 혼저 옵서예.",
+      "exampleStandard": "어서 먼저 오세요.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "greeting",
+      "cultureNote": "제주에서 손님을 반갑게 맞이할 때 쓰는 인사말이에요. '혼저'는 '먼저'에 가까운 옛말 느낌을 담고 있어요.",
+      "hint": "섬 지역에서 손님을 반갑게 맞이하는 인사말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-02",
+      "word": "수고허우다",
+      "standard": "수고하세요",
+      "exampleDialect": "오늘도 수고허우다.",
+      "exampleStandard": "오늘도 수고하세요.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "greeting",
+      "cultureNote": "상대의 수고를 알아주며 건네는 제주 지역 인사말이에요. '-허우다'는 '하세요'에 해당하는 높임 표현이에요.",
+      "hint": "상대가 애쓴 일을 격려할 때 건네는 인사말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-03",
+      "word": "하르방",
+      "standard": "할아버지",
+      "exampleDialect": "하르방께서 마당을 거니신다.",
+      "exampleStandard": "할아버지께서 마당을 거니신다.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "family",
+      "cultureNote": "할아버지를 높여 부르는 제주 지역 표현이에요. 돌로 만든 '돌하르방'이라는 이름으로도 널리 알려져 있어요.",
+      "hint": "가족 중 아버지의 아버지나 나이 든 남자 어른을 높여 부르는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-04",
+      "word": "어멍",
+      "standard": "어머니",
+      "exampleDialect": "어멍께서 밭에 가셨다.",
+      "exampleStandard": "어머니께서 밭에 가셨다.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "family",
+      "cultureNote": "어머니를 가리키는 제주 지역 표현이에요. 제주어에서 가족을 부르는 말로 자주 쓰여요.",
+      "hint": "가족 중 어머니를 가리키는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-05",
+      "word": "삼춘",
+      "standard": "이웃 어른",
+      "exampleDialect": "삼춘, 안녕허우꽈?",
+      "exampleStandard": "이웃 어른, 안녕하세요?",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "family",
+      "cultureNote": "제주에서는 성별이나 친척 여부와 관계없이 이웃 어른을 '삼춘'이라고 부르기도 해요. 마을 공동체의 정을 담은 호칭이에요.",
+      "hint": "제주에서 친척이 아닌 이웃 어른도 다정하게 부르는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-06",
+      "word": "하영",
+      "standard": "많이",
+      "exampleDialect": "하영 먹읍서.",
+      "exampleStandard": "많이 드세요.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "daily",
+      "cultureNote": "양이 넉넉하다는 뜻을 나타내는 제주 지역 표현이에요. 음식을 권할 때 '하영 먹읍서'처럼 자주 써요.",
+      "hint": "양이 넉넉할 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-07",
+      "word": "무사",
+      "standard": "왜",
+      "exampleDialect": "무사 그렇게 말허우꽈?",
+      "exampleStandard": "왜 그렇게 말해요?",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "daily",
+      "cultureNote": "이유를 물을 때 쓰는 제주 지역 표현이에요. 표준어 '왜'에 해당하며, 질문할 때 자주 들려요.",
+      "hint": "이유를 물을 때 쓰는 말이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-08",
+      "word": "지슬",
+      "standard": "감자",
+      "exampleDialect": "지슬을 쪄서 먹었다.",
+      "exampleStandard": "감자를 쪄서 먹었다.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "food",
+      "cultureNote": "감자를 가리키는 제주 지역 표현이에요. 제주에서는 고구마를 '감저'라고 부르니 헷갈리지 않게 기억해요.",
+      "hint": "제주 밭에서 많이 나는 둥근 먹거리예요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-09",
+      "word": "감저",
+      "standard": "고구마",
+      "exampleDialect": "감저를 구워서 먹었다.",
+      "exampleStandard": "고구마를 구워서 먹었다.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "food",
+      "cultureNote": "고구마를 가리키는 제주 지역 표현이에요. 제주 사람들은 감자를 '지슬', 고구마를 '감저'라고 구별해 불러요.",
+      "hint": "달콤한 속살을 가진 뿌리 식물이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    },
+    {
+      "id": "jeju-10",
+      "word": "바당",
+      "standard": "바다",
+      "exampleDialect": "바당에 나가 해녀를 만났다.",
+      "exampleStandard": "바다에 나가 해녀를 만났다.",
+      "acceptedRegions": [
+        "jeju"
+      ],
+      "category": "nature",
+      "cultureNote": "바다를 가리키는 제주 지역 표현이에요. 제주의 해녀 문화처럼 섬사람들의 삶과 가까운 말이에요.",
+      "hint": "넓은 물이 이어진 곳이에요.",
+      "sources": [
+        "src-opendict",
+        "src-edu"
+      ],
+      "review": {
+        "reviewers": [
+          "예시 데이터 편집 검토"
+        ],
+        "reviewedAt": "2026-12-30",
+        "note": "형식과 존중 표현을 확인한 예시 데이터입니다. 실제 수업 전 지역 화자·국어 교사 검수가 필요합니다."
+      },
+      "reviewStatus": "reviewed"
+    }
+  ]
+}

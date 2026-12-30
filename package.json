@@ -1,0 +1,26 @@
+{
+  "name": "dialect-map",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "방언 지도 — 말의 고향 찾기. 지역 말을 지도·퀴즈·도감으로 배우는 정적 웹 앱",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "validate:dialect": "node scripts/validate-dialect.mjs",
+    "validate:dialect:production": "node scripts/validate-dialect.mjs --production",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run validate:dialect && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

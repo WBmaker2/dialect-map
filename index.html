@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#213a2b" />
+    <meta
+      name="description"
+      content="지역 말을 지도에서 찾고, 뜻과 예문을 맞히며, 말 조각 도감을 모으는 방언 탐구 놀이. 계정도 서버도 없이 이 기기에서 동작해요."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>방언 지도 — 말의 고향 찾기</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="overlay-root"></div>
+    <div id="toast-root" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+    <div id="print-root" class="print-root" aria-hidden="true"></div>
+    <noscript>
+      <p class="noscript-note">방언 지도를 이용하려면 브라우저에서 JavaScript를 허용해 주세요.</p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

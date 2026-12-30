@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="방언 지도">
+  <rect width="64" height="64" rx="15" fill="#223b2c"/>
+  <path d="M32 9c-9.4 0-17 7.4-17 16.6C15 36 32 55 32 55s17-19 17-29.4C49 16.4 41.4 9 32 9Z" fill="#f5ebd8"/>
+  <circle cx="25" cy="22" r="6" fill="#7ea4d2"/>
+  <circle cx="37.5" cy="21" r="7.5" fill="#7eaa7b"/>
+  <circle cx="28.5" cy="30" r="5.6" fill="#e2c15f"/>
+  <circle cx="25" cy="37" r="5" fill="#e79a6b"/>
+  <circle cx="39" cy="34.5" r="6.8" fill="#db837b"/>
+  <ellipse cx="32" cy="42" rx="5" ry="2.4" fill="#b49ad3"/>
+</svg>
